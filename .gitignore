@@ -43,3 +43,12 @@ keystore.properties
 # Phantom signing (never commit)
 signing/
 *.keystore
+
+# Phantom local-only (aset mentah, render QC, APK rilis lokal, tool push)
+assets-clean/
+assets-separated/
+assets-v020/
+svg/
+tools/
+release/
+qc-*.png

@@ -1,13 +1,14 @@
 package id.sahallab.phantom;
 
 /**
- * Satu sistem tombol MIDP untuk shell Phantom. Murni (tanpa Android)
- * supaya bisa di-unit-test di JVM.
+ * Satu sistem tombol MIDP untuk shell Phantom v0.3.0. Murni (tanpa
+ * Android) supaya bisa di-unit-test di JVM.
  *
- * D-pad = 2/4/6/8, OK/fire = 5, softkey kiri/kanan = -6/-7,
- * numpad 0-9 * #. MENU emulator dan buka-tutup numpad adalah aksi
- * shell, bukan keycode game. Tidak ada duplikat: setiap keycode game
- * hanya dikirim dari satu tombol fisik shell.
+ * D-pad = KEY_UP/DOWN/LEFT/RIGHT (-1/-2/-3/-4), OK dan LOMPAT sama-sama
+ * fire (-5, beda peran UI: OK konfirmasi, LOMPAT aksi), softkey
+ * kiri/kanan = -6/-7 berlabel perintah game, numpad 0-9 * #.
+ * MENU emulator dan buka-tutup numpad (123) adalah aksi shell, bukan
+ * keycode game. Tidak ada Y/X/A/B, START, atau SELECT duplikat.
  */
 public final class PhantomKeyMap {
     public static final int UP = 0;
@@ -15,58 +16,52 @@ public final class PhantomKeyMap {
     public static final int RIGHT = 2;
     public static final int DOWN = 3;
     public static final int OK_FIRE = 4;
-    public static final int SOFT_LEFT = 5;
-    public static final int SOFT_RIGHT = 6;
-    public static final int NUM_0 = 7;
-    public static final int NUM_1 = 8;
-    public static final int NUM_2 = 9;
-    public static final int NUM_3 = 10;
-    public static final int NUM_4 = 11;
-    public static final int NUM_5 = 12;
-    public static final int NUM_6 = 13;
-    public static final int NUM_7 = 14;
-    public static final int NUM_8 = 15;
-    public static final int NUM_9 = 16;
-    public static final int STAR = 17;
-    public static final int POUND = 18;
-    public static final int MENU_EMULATOR = 19;
-    public static final int NUMPAD_TOGGLE = 20;
-    // Tombol gambar referensi: START = jeda/lanjut, SELECT bawah =
-    // tangkapan layar. Y/X/A/B mengirim diagonal 1/3/7/9.
-    public static final int PAUSE = 21;
-    public static final int SCREENSHOT = 22;
-    public static final int ACTION_COUNT = 23;
+    /** Tombol LOMPAT: keycode sama dengan OK (-5 fire). */
+    public static final int LOMPAT_FIRE = 5;
+    public static final int SOFT_LEFT = 6;
+    public static final int SOFT_RIGHT = 7;
+    public static final int NUM_0 = 8;
+    public static final int NUM_1 = 9;
+    public static final int NUM_2 = 10;
+    public static final int NUM_3 = 11;
+    public static final int NUM_4 = 12;
+    public static final int NUM_5 = 13;
+    public static final int NUM_6 = 14;
+    public static final int NUM_7 = 15;
+    public static final int NUM_8 = 16;
+    public static final int NUM_9 = 17;
+    public static final int STAR = 18;
+    public static final int POUND = 19;
+    public static final int MENU_EMULATOR = 20;
+    public static final int NUMPAD_TOGGLE = 21;
+    public static final int ACTION_COUNT = 22;
 
     /** Aksi shell tidak mengirim keycode ke game. */
     public static final int NO_KEY = Integer.MIN_VALUE;
 
-    // Keycode MIDP (javax.microedition.lcdui.Canvas).
+    // Keycode MIDP (javax.microedition.lcdui.Canvas KEY_*).
     private static final int[] MIDP_KEY = new int[ACTION_COUNT];
     // Keycode Android untuk layar non-Canvas (List/Form), nilai KeyEvent.
     private static final int[] ANDROID_KEY = new int[ACTION_COUNT];
     private static final String[] LABEL = new String[ACTION_COUNT];
 
     static {
-        // D-pad mengirim angka keypad, bukan KEY_UP/-1 dsb, supaya game
-        // yang membaca keyPressed('2') dan getGameAction sama-sama jalan
-        // (KeyMapper memetakan '2'->UP, '4'->LEFT, '5'->FIRE, '6'->RIGHT, '8'->DOWN).
-        set(UP, '2', 19, "▲");        // KEYCODE_DPAD_UP
-        set(LEFT, '4', 21, "◀");      // KEYCODE_DPAD_LEFT
-        set(RIGHT, '6', 22, "▶");     // KEYCODE_DPAD_RIGHT
-        set(DOWN, '8', 20, "▼");      // KEYCODE_DPAD_DOWN
-        set(OK_FIRE, '5', 23, "OK");  // KEYCODE_DPAD_CENTER
-        set(SOFT_LEFT, -6, NO_KEY, "");
-        set(SOFT_RIGHT, -7, NO_KEY, "");
+        set(UP, -1, 19, "");           // KEY_UP,    KEYCODE_DPAD_UP
+        set(DOWN, -2, 20, "");         // KEY_DOWN,  KEYCODE_DPAD_DOWN
+        set(LEFT, -3, 21, "");         // KEY_LEFT,  KEYCODE_DPAD_LEFT
+        set(RIGHT, -4, 22, "");        // KEY_RIGHT, KEYCODE_DPAD_RIGHT
+        set(OK_FIRE, -5, 23, "");      // KEY_FIRE,  KEYCODE_DPAD_CENTER
+        set(LOMPAT_FIRE, -5, 23, "");  // KEY_FIRE juga
+        set(SOFT_LEFT, -6, NO_KEY, "CONTINUE");
+        set(SOFT_RIGHT, -7, NO_KEY, "BACK");
         for (int d = 0; d <= 9; d++) {
             int action = d == 0 ? NUM_0 : NUM_1 + d - 1;
             set(action, '0' + d, 7 + d, Integer.toString(d)); // KEYCODE_0..9 = 7..16
         }
-        set(STAR, '*', 17, "*");      // KEYCODE_STAR
-        set(POUND, '#', 18, "#");     // KEYCODE_POUND
+        set(STAR, '*', 17, "*");       // KEYCODE_STAR
+        set(POUND, '#', 18, "#");      // KEYCODE_POUND
         set(MENU_EMULATOR, NO_KEY, NO_KEY, "MENU");
         set(NUMPAD_TOGGLE, NO_KEY, NO_KEY, "123");
-        set(PAUSE, NO_KEY, NO_KEY, "START");
-        set(SCREENSHOT, NO_KEY, NO_KEY, "SELECT");
     }
 
     private static void set(int action, int midpKey, int androidKey, String label) {
@@ -91,21 +86,22 @@ public final class PhantomKeyMap {
     }
 
     public static boolean isShellAction(int action) {
-        return action == MENU_EMULATOR || action == NUMPAD_TOGGLE
-                || action == PAUSE || action == SCREENSHOT;
+        return action == MENU_EMULATOR || action == NUMPAD_TOGGLE;
     }
 
     public static boolean isSoftKey(int action) {
         return action == SOFT_LEFT || action == SOFT_RIGHT;
     }
 
-    /** Lebar game 600px pada layar 720px = 83%. */
-    public static int gameWidthPx(int screenWidthPx) {
-        return Math.round(screenWidthPx * 600f / 720f);
-    }
-
-    /** Tinggi game fit-width: 240x320 di lebar 600 = 800px. */
-    public static int gameHeightPx(int gameWidthPx, int virtualW, int virtualH) {
-        return gameWidthPx * virtualH / virtualW;
+    /**
+     * Label softkey yang tampil di aset kosong: perintah game yang
+     * aktif menang; bila game tidak memberi label, bawaan konsol
+     * CONTINUE (kiri) / BACK (kanan).
+     */
+    public static String softLabel(int action, String gameLabel) {
+        if (gameLabel != null && !gameLabel.trim().isEmpty()) {
+            return gameLabel.trim();
+        }
+        return LABEL[action];
     }
 }

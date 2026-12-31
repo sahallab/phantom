@@ -1,92 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Phantom 1:1 referensi user: gambar konsol 720x1600 jadi badan,
-     area tap transparan tepat di atas tombol gambar, game 640px
-     mengisi frame di atas area layar gambar. Posisi diatur code
-     sebagai fraksi layar supaya pas di ukuran HP user. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Phantom v0.3.0: panel konsol dari aset bersih. Body panel di bawah,
+     surface game tepat di lubang layar, LCD aset + teks dinamis, dan
+     tiap tombol adalah asetnya sendiri yang ditekan (PhantomAssetButton),
+     ditempatkan PhantomConsoleLayout dari koordinat master 720x1600.
+     Loader hanya menyediakan frame game + key; panel ini murni shell. -->
+<id.sahallab.phantom.PhantomConsoleLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/midletFrame"
+    android:id="@+id/midlet_frame"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000000"
     android:splitMotionEvents="true"
     tools:context="javax.microedition.shell.MicroActivity">
 
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <!-- Badan panel: lubang layar + LCD, bekas tombol sudah dibersihkan -->
     <ImageView
-        android:id="@+id/phantom_body"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:id="@+id/phantom_body_panel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@null"
         android:scaleType="fitXY"
-        android:src="@drawable/phantom_body" />
+        android:src="@drawable/phantom_body_panel" />
 
-    <LinearLayout
-        android:id="@+id/virtual_display"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:splitMotionEvents="true">
+    <!-- Lubang layar: game fit di sini, sisa lubang latar hitam -->
+    <FrameLayout
+        android:id="@+id/displayable_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="#000000"
+        android:splitMotionEvents="true" />
 
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:visibility="gone" />
+    <javax.microedition.lcdui.overlay.OverlayView
+        android:id="@+id/overlay_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
 
-        <id.sahallab.phantom.PhantomLcdView
-            android:id="@+id/phantom_lcd"
-            android:layout_width="match_parent"
-            android:layout_height="24dp"
-            android:layout_marginHorizontal="90dp" />
+    <!-- LCD aset + teks dinamis -->
+    <id.sahallab.phantom.PhantomLcdView
+        android:id="@+id/phantom_lcd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="LCD info Phantom"
+        android:src="@drawable/phantom_lcd" />
 
-        <id.sahallab.phantom.PhantomFrameView
-            android:id="@+id/game_frame"
-            android:layout_width="wrap_content"
-            android:layout_height="0dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="4dp"
-            android:layout_weight="1"
-            android:padding="6dp">
+    <!-- Softkey aset kosong, label dinamis CONTINUE/BACK dari game -->
+    <id.sahallab.phantom.PhantomAssetButton
+        android:id="@+id/btn_soft_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/phantom_softkey_left" />
 
-            <FrameLayout
-                android:id="@+id/displayable_container"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="#000000" />
+    <id.sahallab.phantom.PhantomAssetButton
+        android:id="@+id/btn_soft_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/phantom_softkey_right" />
 
-            <javax.microedition.lcdui.overlay.OverlayView
-                android:id="@+id/overlay_view"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent" />
-        </id.sahallab.phantom.PhantomFrameView>
-    </LinearLayout>
+    <!-- D-pad aset -->
+    <id.sahallab.phantom.PhantomAssetButton
+        android:id="@+id/btn_dpad_up"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/phantom_dpad_up" />
 
-    <!-- Area tap di atas tombol gambar, posisi fraksi di code -->
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_soft_left" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_menu" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_soft_right" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_numpad_toggle" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_up" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_left" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_right" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_down" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_hub" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_ok" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_y" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_x" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_a" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_b" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_start" android:layout_width="10dp" android:layout_height="10dp" />
-    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_select" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomAssetButton
+        android:id="@+id/btn_dpad_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/phantom_dpad_left" />
 
+    <id.sahallab.phantom.PhantomAssetButton
+        android:id="@+id/btn_dpad_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/phantom_dpad_right" />
+
+    <id.sahallab.phantom.PhantomAssetButton
+        android:id="@+id/btn_dpad_down"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/phantom_dpad_down" />
+
+    <!-- OK + LOMPAT, keduanya fire -5 -->
+    <id.sahallab.phantom.PhantomAssetButton
+        android:id="@+id/btn_ok"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/phantom_ok" />
+
+    <id.sahallab.phantom.PhantomAssetButton
+        android:id="@+id/btn_lompat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/phantom_lompat" />
+
+    <!-- MENU emulator + 123 numpad -->
+    <id.sahallab.phantom.PhantomAssetButton
+        android:id="@+id/btn_menu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/phantom_menu" />
+
+    <id.sahallab.phantom.PhantomAssetButton
+        android:id="@+id/btn_numpad_toggle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/phantom_numpad_123" />
+
+    <!-- Numpad overlay: panel gelap ungu, tombol aset gaya sama -->
     <LinearLayout
         android:id="@+id/numpad_panel"
-        android:layout_width="match_parent"
-        android:layout_height="208dp"
-        android:layout_gravity="bottom"
-        android:layout_marginHorizontal="18dp"
-        android:layout_marginBottom="90dp"
-        android:background="#E6070312"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/phantom_numpad_bg"
         android:orientation="vertical"
+        android:padding="14dp"
         android:splitMotionEvents="true"
         android:visibility="gone" />
-</FrameLayout>
+
+</id.sahallab.phantom.PhantomConsoleLayout>

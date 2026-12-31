@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#311B92</color>
-    <color name="fab_material_red_500">#f44336</color>
+    <color name="fab_material_red_500">#5B4BDB</color>
     <color name="file_picker_accent">#ffb62e</color>
 
     <!--light theme colors-->
@@ -11,8 +11,8 @@
     <color name="background">#0A0618</color>
     <color name="text_primary">#FFFFFF</color>
     <color name="text_secondary">#B9A8E8</color>
-    <color name="btn_bg_normal">#2e2e2e</color>
-    <color name="btn_bg_pressed">#707070</color>
+    <color name="btn_bg_normal">#241452</color>
+    <color name="btn_bg_pressed">#5B4BDB</color>
     <color name="config_card">#17102E</color>
 
     <color name="nnf_separator_color">@color/nnf_light_separator_color</color>

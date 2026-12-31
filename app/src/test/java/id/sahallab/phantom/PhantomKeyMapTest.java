@@ -11,22 +11,35 @@ import java.util.Set;
 
 public class PhantomKeyMapTest {
     @Test
-    public void dpadSendsKeypadDigits() {
-        assertEquals('2', PhantomKeyMap.midpKeyCode(PhantomKeyMap.UP));
-        assertEquals('4', PhantomKeyMap.midpKeyCode(PhantomKeyMap.LEFT));
-        assertEquals('6', PhantomKeyMap.midpKeyCode(PhantomKeyMap.RIGHT));
-        assertEquals('8', PhantomKeyMap.midpKeyCode(PhantomKeyMap.DOWN));
+    public void dpadSendsMidpDirectionKeys() {
+        assertEquals(-1, PhantomKeyMap.midpKeyCode(PhantomKeyMap.UP));
+        assertEquals(-2, PhantomKeyMap.midpKeyCode(PhantomKeyMap.DOWN));
+        assertEquals(-3, PhantomKeyMap.midpKeyCode(PhantomKeyMap.LEFT));
+        assertEquals(-4, PhantomKeyMap.midpKeyCode(PhantomKeyMap.RIGHT));
     }
 
     @Test
-    public void okIsFire5() {
-        assertEquals('5', PhantomKeyMap.midpKeyCode(PhantomKeyMap.OK_FIRE));
+    public void okAndLompatAreBothFire() {
+        assertEquals(-5, PhantomKeyMap.midpKeyCode(PhantomKeyMap.OK_FIRE));
+        assertEquals(-5, PhantomKeyMap.midpKeyCode(PhantomKeyMap.LOMPAT_FIRE));
     }
 
     @Test
     public void softKeysAreMidpSoftKeys() {
         assertEquals(-6, PhantomKeyMap.midpKeyCode(PhantomKeyMap.SOFT_LEFT));
         assertEquals(-7, PhantomKeyMap.midpKeyCode(PhantomKeyMap.SOFT_RIGHT));
+    }
+
+    @Test
+    public void softLabelsFollowGameWithConsoleDefaults() {
+        assertEquals("CONTINUE",
+                PhantomKeyMap.softLabel(PhantomKeyMap.SOFT_LEFT, null));
+        assertEquals("BACK",
+                PhantomKeyMap.softLabel(PhantomKeyMap.SOFT_RIGHT, ""));
+        assertEquals("Play",
+                PhantomKeyMap.softLabel(PhantomKeyMap.SOFT_LEFT, "Play"));
+        assertEquals("Exit",
+                PhantomKeyMap.softLabel(PhantomKeyMap.SOFT_RIGHT, " Exit "));
     }
 
     @Test
@@ -41,16 +54,12 @@ public class PhantomKeyMapTest {
     }
 
     @Test
-    public void noDuplicateGameKeyCodes() {
+    public void noDuplicateGameKeyCodesExceptOkLompatFire() {
         Set<Integer> seen = new HashSet<>();
         for (int a = 0; a < PhantomKeyMap.ACTION_COUNT; a++) {
             if (PhantomKeyMap.isShellAction(a)) continue;
+            if (a == PhantomKeyMap.LOMPAT_FIRE) continue; // pasangan OK -5
             int key = PhantomKeyMap.midpKeyCode(a);
-            // D-pad/OK memang berbagi digit dengan numpad (2/4/5/6/8):
-            // itu satu keycode MIDP yang sama, bukan fungsi duplikat.
-            // Yang dilarang: dua aksi berbeda fungsi mengirim key sama
-            // di luar pasangan dpad-numpad itu.
-            if (a >= PhantomKeyMap.NUM_0 && a <= PhantomKeyMap.NUM_9) continue;
             assertTrue("duplikat keycode " + key, seen.add(key));
         }
     }
@@ -61,22 +70,18 @@ public class PhantomKeyMapTest {
         assertTrue(PhantomKeyMap.isShellAction(PhantomKeyMap.NUMPAD_TOGGLE));
         assertEquals(PhantomKeyMap.NO_KEY,
                 PhantomKeyMap.midpKeyCode(PhantomKeyMap.MENU_EMULATOR));
+        assertEquals(PhantomKeyMap.NO_KEY,
+                PhantomKeyMap.midpKeyCode(PhantomKeyMap.NUMPAD_TOGGLE));
         assertFalse(PhantomKeyMap.isShellAction(PhantomKeyMap.OK_FIRE));
-    }
-
-    @Test
-    public void gameWidthIs600On720() {
-        assertEquals(600, PhantomKeyMap.gameWidthPx(720));
-        assertEquals(900, PhantomKeyMap.gameWidthPx(1080));
-        // Bounce 240x320 fit-width 640 -> tinggi 853, aspek utuh.
-        assertEquals(800, PhantomKeyMap.gameHeightPx(600, 240, 320));
-        assertEquals(600, PhantomKeyMap.gameHeightPx(600, 128, 128));
+        assertFalse(PhantomKeyMap.isShellAction(PhantomKeyMap.LOMPAT_FIRE));
     }
 
     @Test
     public void androidKeysForListScreens() {
         assertEquals(19, PhantomKeyMap.androidKeyCode(PhantomKeyMap.UP));
         assertEquals(20, PhantomKeyMap.androidKeyCode(PhantomKeyMap.DOWN));
+        assertEquals(21, PhantomKeyMap.androidKeyCode(PhantomKeyMap.LEFT));
+        assertEquals(22, PhantomKeyMap.androidKeyCode(PhantomKeyMap.RIGHT));
         assertEquals(23, PhantomKeyMap.androidKeyCode(PhantomKeyMap.OK_FIRE));
     }
 }

@@ -1,0 +1,138 @@
+{
+  "master": {
+    "width": 720,
+    "height": 1600
+  },
+  "assets": [
+    {
+      "name": "body_panel",
+      "file": "body_panel.png",
+      "x": 0,
+      "y": 0,
+      "width": 720,
+      "height": 1600,
+      "key": null,
+      "note": "lubang layar+LCD, bekas tombol dibersihkan blur tekstur sekitar"
+    },
+    {
+      "name": "screen",
+      "file": "screen.png",
+      "x": 117,
+      "y": 54,
+      "width": 503,
+      "height": 538,
+      "key": "game_surface",
+      "note": ""
+    },
+    {
+      "name": "lcd",
+      "file": "lcd.png",
+      "x": 206,
+      "y": 720,
+      "width": 318,
+      "height": 165,
+      "key": "info_lcd",
+      "note": ""
+    },
+    {
+      "name": "softkey_left",
+      "file": "softkey_left.png",
+      "x": 208,
+      "y": 902,
+      "width": 151,
+      "height": 67,
+      "key": -6,
+      "note": "label dinamis"
+    },
+    {
+      "name": "softkey_right",
+      "file": "softkey_right.png",
+      "x": 383,
+      "y": 902,
+      "width": 137,
+      "height": 67,
+      "key": -7,
+      "note": "label dinamis"
+    },
+    {
+      "name": "dpad_up",
+      "file": "dpad_up.png",
+      "x": 123,
+      "y": 1079,
+      "width": 78,
+      "height": 83,
+      "key": -1,
+      "note": ""
+    },
+    {
+      "name": "dpad_left",
+      "file": "dpad_left.png",
+      "x": 57,
+      "y": 1158,
+      "width": 74,
+      "height": 84,
+      "key": -3,
+      "note": ""
+    },
+    {
+      "name": "dpad_right",
+      "file": "dpad_right.png",
+      "x": 193,
+      "y": 1158,
+      "width": 75,
+      "height": 84,
+      "key": -4,
+      "note": ""
+    },
+    {
+      "name": "dpad_down",
+      "file": "dpad_down.png",
+      "x": 123,
+      "y": 1239,
+      "width": 78,
+      "height": 82,
+      "key": -2,
+      "note": ""
+    },
+    {
+      "name": "ok",
+      "file": "ok.png",
+      "x": 439,
+      "y": 1202,
+      "width": 142,
+      "height": 165,
+      "key": -5,
+      "note": "fire/confirm - sama key dengan LOMPAT, beda peran UI"
+    },
+    {
+      "name": "lompat",
+      "file": "lompat.png",
+      "x": 540,
+      "y": 1340,
+      "width": 136,
+      "height": 155,
+      "key": -5,
+      "note": "fire"
+    },
+    {
+      "name": "menu",
+      "file": "menu.png",
+      "x": 170,
+      "y": 1458,
+      "width": 115,
+      "height": 76,
+      "key": "emulator_menu",
+      "note": ""
+    },
+    {
+      "name": "numpad_123",
+      "file": "numpad_123.png",
+      "x": 376,
+      "y": 1458,
+      "width": 110,
+      "height": 77,
+      "key": "numpad_toggle",
+      "note": ""
+    }
+  ]
+}

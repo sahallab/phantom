@@ -21,7 +21,11 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;22.1.7171670"
       - name: Guard shell rules
         run: |
-          ! grep -RniE "screen_glass|screen_glow|scanline" app/src/main/java/id app/src/main/res/layout/activity_micro.xml
+          ! grep -RniE "screen_glass|screen_glow|scanline|SHAPE_TAP|PhantomBodyView|PhantomFrameView" app/src/main/java/id app/src/main/res/layout/activity_micro.xml
+          ! grep -RniE "phantom_github_token|PREF_TOKEN" app/src/main/java/id
+          test -f app/src/main/res/drawable-nodpi/phantom_body_panel.png
+          test -f app/src/main/res/drawable-nodpi/phantom_lompat.png
+          grep -q 'versionName "0.3.0"' app/build.gradle
       - name: Decode signing keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -49,4 +53,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" app/build/outputs/apk/open/release/*.apk \
             --title "Phantom $GITHUB_REF_NAME" \
-            --notes "Phantom $GITHUB_REF_NAME - emulator Java shell ungu-biru. Fork J2ME-Loader 1.8.2 (Apache 2.0, lihat LICENSE/NOTICE). Layar game 640px/720px, D-pad 2/4/6/8, OK fire 5, softkey dinamis, numpad buka-tutup, satu MENU."
+            --notes "Phantom $GITHUB_REF_NAME - konsol Java hitam ungu-biru dari aset bersih: tombol aset itu sendiri yang ditekan (animasi tekan pada aset), game fit di lubang layar 503px (Bounce 128 penuh), LCD aset + teks dinamis, softkey kosong berlabel dinamis CONTINUE/BACK mengikuti perintah game, D-pad -1..-4, OK/LOMPAT fire -5, softkey -6/-7, MENU emulator (jeda/screenshot/pengaturan/keluar), 123 numpad overlay 0-9 * #. Repo publik, pembaruan dalam aplikasi tanpa token. Fork J2ME-Loader 1.8.2 (Apache 2.0, lihat LICENSE/NOTICE)."
