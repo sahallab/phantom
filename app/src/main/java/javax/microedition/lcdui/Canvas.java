@@ -938,6 +938,10 @@ public abstract class Canvas extends Displayable {
 			if (r - l <= 0 || b - t <= 0) {
 				return;
 			}
+			// Repaint penuh: bersihkan sisa gambar lama (splash hantu).
+			if (l == 0 && t == 0 && r >= width && b >= maxHeight) {
+				offscreen.getBitmap().eraseColor(0xFF000000);
+			}
 			Graphics g = offscreen.getSingleGraphics();
 			g.reset(l, t, r, b);
 			try {

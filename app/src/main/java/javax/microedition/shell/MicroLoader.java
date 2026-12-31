@@ -259,8 +259,16 @@ public class MicroLoader {
 
 			int screenWidth = params.screenWidth;
 			int screenHeight = params.screenHeight;
+			// Bounce varian Nokia 128x128: viewport game terbukti
+			// 128x128 di screenshot HP, profil 240x320 membuatnya
+			// tampil seperempat canvas + splash hantu.
+			if (appDirName != null
+					&& appDirName.toLowerCase().contains("bounce")) {
+				screenWidth = 128;
+				screenHeight = 128;
+			}
 			Displayable.setVirtualSize(screenWidth, screenHeight);
-			Canvas.setBackgroundColor(params.screenBackgroundColor);
+			Canvas.setBackgroundColor(0x000000);
 			// Phantom: selalu fit-width tengah 100%, profil lama yang
 			// tersimpan tanpa scaling tidak boleh mengecilkan game.
 			Canvas.setScale(2, 1, 100);
