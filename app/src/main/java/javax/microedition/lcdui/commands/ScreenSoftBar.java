@@ -92,6 +92,11 @@ public class ScreenSoftBar extends AbstractSoftKeysBar {
 		int size = commands.size();
 		if (size == 0) {
 			binding.rootLayout.setVisibility(View.GONE);
+			leftLabel = null;
+			rightLabel = null;
+			if (softLabelsChanged != null) {
+				softLabelsChanged.run();
+			}
 			return;
 		}
 		if (size - menuStartIndex > 1) {

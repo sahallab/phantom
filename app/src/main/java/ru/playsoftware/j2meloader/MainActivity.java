@@ -17,6 +17,7 @@
 
 package ru.playsoftware.j2meloader;
 
+import id.sahallab.phantom.PhantomUpdater;
 import id.sahallab.phantom.R;
 
 import android.Manifest;
@@ -94,6 +95,8 @@ public class MainActivity extends BaseActivity {
 			preferences.edit().putBoolean(PREF_STORAGE_WARNING_SHOWN, true).apply();
 		}
 		setVolumeControlStream(AudioManager.STREAM_MUSIC);
+		// Cek pembaruan diam-diam; menu library untuk cek manual.
+		PhantomUpdater.checkForUpdate(this, false);
 	}
 
 	private void checkAndCreateDirs() {

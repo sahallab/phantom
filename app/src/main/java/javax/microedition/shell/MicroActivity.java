@@ -190,7 +190,9 @@ public class MicroActivity extends AppCompatActivity {
 				orientation = ORIENTATION_PORTRAIT;
 			}
 		}
-		setOrientation(orientation);
+		// Phantom shell dirancang portrait (mockup Ungu-Biru).
+		setOrientation(ORIENTATION_PORTRAIT);
+		updatePhantomLcd();
 		menuKey = microLoader.getMenuKeyCode();
 		inputMethodManager = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
 
@@ -706,12 +708,12 @@ public class MicroActivity extends AppCompatActivity {
 			binding.overlayView.setLocation(0, 0);
 			layoutParams.height = 0;
 			binding.toolbar.setLayoutParams(layoutParams);
-			updatePhantomLcd();
-			updatePhantomSoftLabels();
 			invalidateOptionsMenu();
 			if (next != null) {
 				binding.displayableContainer.addView(next.getDisplayableView());
 			}
+			updatePhantomLcd();
+			updatePhantomSoftLabels();
 		}
 	}
 
@@ -770,7 +772,7 @@ public class MicroActivity extends AppCompatActivity {
 		for (int row = 0; row < 4; row++) {
 			LinearLayout rowLayout = new LinearLayout(this);
 			rowLayout.setOrientation(LinearLayout.HORIZONTAL);
-			rowLayout.setSplitMotionEvents(true);
+			rowLayout.setMotionEventSplittingEnabled(true);
 			rowLayout.setLayoutParams(new LinearLayout.LayoutParams(
 					android.view.ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 			for (int col = 0; col < 3; col++) {
