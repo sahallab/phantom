@@ -69,9 +69,7 @@ public final class PhantomUpdater {
         }
         new Thread(() -> {
             try {
-                SharedPreferences sp =
-                        PreferenceManager.getDefaultSharedPreferences(activity);
-                JSONObject rel = getJson(API_LATEST, token);
+                JSONObject rel = getJson(API_LATEST);
                 String tag = rel.optString("tag_name", "");
                 String current = activity.getPackageManager()
                         .getPackageInfo(activity.getPackageName(), 0).versionName;
