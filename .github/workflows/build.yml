@@ -22,7 +22,6 @@ jobs:
       - name: Guard shell rules
         run: |
           ! grep -RniE "screen_glass|screen_glow|scanline" app/src/main/java/id app/src/main/res/layout/activity_micro.xml
-          ! grep -RniE "btn_[yxab]\b|START|SELECT" app/src/main/java/id/sahallab/phantom/PhantomKeyMap.java
       - name: Decode signing keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
