@@ -51,7 +51,7 @@ public class PhantomLayoutTest {
     public void largerScreenScalesProportionally() {
         assertEquals(1.5f, PhantomLayout.scaleFor(1080, 2400), 0.0001f);
         int[] screen = PhantomLayout.scaledRect(PhantomLayout.SCREEN, 1080, 2400);
-        assertEquals(755, screen[2] - screen[0]); // 503 * 1.5 dibulatkan tepi
+        assertEquals(754, screen[2] - screen[0]); // tepi 117*1.5=176, 620*1.5=930
         assertEquals(807, screen[3] - screen[1]); // 538 * 1.5
     }
 
