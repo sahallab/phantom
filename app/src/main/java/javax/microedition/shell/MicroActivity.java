@@ -78,6 +78,7 @@ import javax.microedition.lcdui.commands.ScreenSoftBar;
 import javax.microedition.lcdui.keyboard.VirtualKeyboard;
 
 import id.sahallab.phantom.PhantomAssetButton;
+import id.sahallab.phantom.PhantomConsoleLayout;
 import id.sahallab.phantom.PhantomKeyMap;
 import javax.microedition.location.LocationProviderImpl;
 import javax.microedition.util.ContextHolder;
@@ -191,6 +192,7 @@ public class MicroActivity extends AppCompatActivity {
 		}
 		// Phantom shell dirancang portrait (mockup Ungu-Biru).
 		setOrientation(ORIENTATION_PORTRAIT);
+		updatePhantomPanel();
 		updatePhantomLcd();
 		menuKey = microLoader.getMenuKeyCode();
 		inputMethodManager = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
@@ -697,6 +699,7 @@ public class MicroActivity extends AppCompatActivity {
 				displayableView.setFocusableInTouchMode(true);
 				displayableView.post(displayableView::requestFocus);
 			}
+			updatePhantomPanel();
 			updatePhantomLcd();
 			updatePhantomSoftLabels();
 		}
@@ -851,6 +854,14 @@ public class MicroActivity extends AppCompatActivity {
 				PhantomKeyMap.softLabel(PhantomKeyMap.SOFT_LEFT, left));
 		binding.btnSoftRight.setLabel(
 				PhantomKeyMap.softLabel(PhantomKeyMap.SOFT_RIGHT, right));
+	}
+
+	/** Panel adaptif: frame memeluk aspek virtual game. */
+	private void updatePhantomPanel() {
+		if (binding != null && binding.getRoot() instanceof PhantomConsoleLayout) {
+			((PhantomConsoleLayout) binding.getRoot()).setVirtualSize(
+					Displayable.getVirtualWidth(), Displayable.getVirtualHeight());
+		}
 	}
 
 	private void updatePhantomLcd() {

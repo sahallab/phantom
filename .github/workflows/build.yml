@@ -25,7 +25,7 @@ jobs:
           ! grep -RniE "phantom_github_token|PREF_TOKEN" app/src/main/java/id
           test -f app/src/main/res/drawable-nodpi/phantom_body_panel.png
           test -f app/src/main/res/drawable-nodpi/phantom_lompat.png
-          grep -q 'versionName "0.4.0"' app/build.gradle
+          grep -q 'versionName "0.4.1"' app/build.gradle
           test -f app/src/main/res/drawable-nodpi/phantom_screen_frame.png
           grep -q '{40, 170, 640, 640}' app/src/main/java/id/sahallab/phantom/PhantomLayout.java
       - name: Decode signing keystore
@@ -55,4 +55,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" app/build/outputs/apk/open/release/*.apk \
             --title "Phantom $GITHUB_REF_NAME" \
-            --notes "Phantom v0.4.0 layout layar lebar: layar game persegi 640x640 (Bounce 128 skala integer 5x nearest), LCD strip tenang tap jeda tahan menu, D-pad 4 pisah sejajar LOMPAT (atas -1) OK fire -5 di atasnya, CONTINUE/BACK/MENU/123 baris bawah label softkey jujur dari game, tombol aset sendiri animasi tekan di soket body, bayangan dalam frame layar. Repo publik update tanpa token. Fork J2ME-Loader 1.8.2 Apache 2.0."
+            --notes "Phantom v0.4.1 panel adaptif: frame memeluk aspek game lebar maks 640 (Bounce 640x640 integer 5x, Asphalt 640x360, 240x320 jadi 480x640), LCD+kontrol geser mengikuti tanpa margin hitam gede, panel digambar mengikuti frame bayangan dalam soket tombol detail kecil poles, D-pad sejajar LOMPAT label softkey dinamis jujur. Repo publik update tanpa token. Fork J2ME-Loader 1.8.2 Apache 2.0."

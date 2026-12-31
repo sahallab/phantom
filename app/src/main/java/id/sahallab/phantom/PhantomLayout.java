@@ -1,7 +1,7 @@
 package id.sahallab.phantom;
 
 /**
- * Koordinat master konsol Phantom 720x1600 layout layar lebar v0.4.0
+ * Koordinat master konsol Phantom 720x1600 panel adaptif v0.4.1
  * (layout-lebar/assets-lebar/manifest.json, rect terkunci
  * manifest-layout-rapi.json).
  * Murni tanpa Android supaya bisa di-unit-test di JVM.
@@ -45,7 +45,7 @@ public final class PhantomLayout {
             {50, 1050, 110, 110},    // dpad_left  (-3)
             {230, 1050, 110, 110},   // dpad_right (-4)
             {140, 1140, 110, 110},   // dpad_down  (-2)
-            {500, 880, 120, 120},    // ok     (-5 fire, di atas LOMPAT)
+            {500, 892, 120, 120},    // ok     (-5 fire, di atas LOMPAT)
             {470, 1015, 180, 180},   // lompat (-1 atas, center y=1105)
             {438, 1400, 150, 76},    // menu   (emulator_menu)
             {608, 1400, 76, 76},     // 123    (numpad_toggle)
@@ -123,5 +123,35 @@ public final class PhantomLayout {
         return new int[]{
                 Math.max(1, Math.round(virtualW * s)),
                 Math.max(1, Math.round(virtualH * s))};
+    }
+
+    /** Rect adaptif master: frame memeluk aspek game. Lebar/tinggi game
+     *  maks 640 (gameFitSize integer bila bisa), screen di tengah
+     *  horizontal, selisih tinggi dibagi dua: screen turun separuh,
+     *  LCD+kontrol naik separuh, jadi tidak ada margin hitam gede dan
+     *  deck tidak menempel bawah. Bounce 640x640 tidak berubah,
+     *  Asphalt 640x360 screen y=310 LCD y=690, 240x320 game 480x640
+     *  screen x=120. */
+    public static int[] adaptiveRect(int rect, int virtualW, int virtualH) {
+        int[] g = gameFitSize(virtualW, virtualH);
+        int dy = (height(SCREEN) - g[1]) / 2;
+        if (rect == SCREEN) {
+            return new int[]{(MASTER_W - g[0]) / 2, y(SCREEN) + dy, g[0], g[1]};
+        }
+        if (rect == LCD) {
+            return new int[]{(MASTER_W - g[0]) / 2, y(LCD) - dy, g[0], height(LCD)};
+        }
+        if (rect == BODY) return new int[]{0, 0, MASTER_W, MASTER_H};
+        return new int[]{x(rect), y(rect) - dy, width(rect), height(rect)};
+    }
+
+    public static int[] scaledAdaptiveRect(int rect, int screenW, int screenH,
+                                           int virtualW, int virtualH) {
+        int[] a = adaptiveRect(rect, virtualW, virtualH);
+        float s = scaleFor(screenW, screenH);
+        int ox = offsetX(screenW, screenH), oy = offsetY(screenW, screenH);
+        return new int[]{ox + Math.round(a[0] * s), oy + Math.round(a[1] * s),
+                ox + Math.round((a[0] + a[2]) * s),
+                oy + Math.round((a[1] + a[3]) * s)};
     }
 }

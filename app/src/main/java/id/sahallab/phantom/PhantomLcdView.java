@@ -8,7 +8,7 @@ import android.util.AttributeSet;
 import android.widget.ImageView;
 
 /**
- * LCD strip Phantom v0.4.0: aset lcd.png 640x56 gelap tenang di
+ * LCD strip Phantom v0.4.1: aset lcd.png 640x56 gelap tenang di
  * soketnya + teks dinamis satu baris (titik status + nama game di
  * kiri, ukuran virtual + status di kanan). Asetnya kosong tanpa
  * tulisan bawaan. Tap = jeda/lanjut, tahan = menu (MicroActivity).
@@ -48,6 +48,17 @@ public class PhantomLcdView extends ImageView {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
+        // Tekstur tenang: garis horizontal sangat redup + bingkai dalam.
+        paint.setColor(0x14FFFFFF);
+        paint.setStrokeWidth(1f);
+        for (float y = 4; y < getHeight(); y += 5)
+            canvas.drawLine(6, y, getWidth() - 6, y, paint);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(0x553A2E6E);
+        canvas.drawRoundRect(1.5f, 1.5f, getWidth() - 1.5f,
+                getHeight() - 1.5f, getHeight() * 0.28f,
+                getHeight() * 0.28f, paint);
+        paint.setStyle(Paint.Style.FILL);
         float w = getWidth(), h = getHeight();
         if (w <= 0 || h <= 0) return;
         float cy = h / 2f;

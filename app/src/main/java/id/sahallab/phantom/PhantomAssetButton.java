@@ -60,7 +60,8 @@ public class PhantomAssetButton extends ImageView {
         labelPaint.setColor(Color.WHITE);
         labelPaint.setFakeBoldText(true);
         labelPaint.setTextAlign(Paint.Align.CENTER);
-        labelPaint.setShadowLayer(3f, 0f, 2f, 0xAA000000);
+        labelPaint.setShadowLayer(4f, 0f, 2f, 0xCC000000);
+        labelPaint.setLetterSpacing(0.06f);
     }
 
     public void setup(int action, String label, String contentDescription,

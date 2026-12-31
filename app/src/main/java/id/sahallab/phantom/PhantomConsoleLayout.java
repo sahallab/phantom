@@ -13,6 +13,13 @@ import android.widget.FrameLayout;
  * Sisa ruang di tepi layar adalah latar hitam root.
  */
 public class PhantomConsoleLayout extends FrameLayout {
+    private int virtualW, virtualH;
+    public void setVirtualSize(int w, int h) {
+        if (w == virtualW && h == virtualH) return;
+        virtualW = w; virtualH = h; requestLayout(); invalidate();
+    }
+    public int getVirtualW() { return virtualW; }
+    public int getVirtualH() { return virtualH; }
     public PhantomConsoleLayout(Context context) {
         super(context);
         init();
@@ -42,7 +49,7 @@ public class PhantomConsoleLayout extends FrameLayout {
                         MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
                 continue;
             }
-            int[] r = PhantomLayout.scaledRect(rect, w, h);
+            int[] r = PhantomLayout.scaledAdaptiveRect(rect, w, h, virtualW, virtualH);
             child.measure(
                     MeasureSpec.makeMeasureSpec(Math.max(0, r[2] - r[0]),
                             MeasureSpec.EXACTLY),
@@ -63,7 +70,7 @@ public class PhantomConsoleLayout extends FrameLayout {
                 child.layout(0, 0, 0, 0);
                 continue;
             }
-            int[] s = PhantomLayout.scaledRect(rect, w, h);
+            int[] s = PhantomLayout.scaledAdaptiveRect(rect, w, h, virtualW, virtualH);
             child.layout(s[0], s[1], s[2], s[3]);
         }
     }
