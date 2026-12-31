@@ -4,8 +4,7 @@ package id.sahallab.phantom;
  * Satu sistem tombol MIDP untuk shell Phantom v0.3.0. Murni (tanpa
  * Android) supaya bisa di-unit-test di JVM.
  *
- * D-pad = KEY_UP/DOWN/LEFT/RIGHT (-1/-2/-3/-4), OK dan LOMPAT sama-sama
- * fire (-5, beda peran UI: OK konfirmasi, LOMPAT aksi), softkey
+ * D-pad = KEY_UP/DOWN/LEFT/RIGHT (-1/-2/-3/-4), OK fire (-5), LOMPAT atas (-1, lompat Bounce), softkey
  * kiri/kanan = -6/-7 berlabel perintah game, numpad 0-9 * #.
  * MENU emulator dan buka-tutup numpad (123) adalah aksi shell, bukan
  * keycode game. Tidak ada Y/X/A/B, START, atau SELECT duplikat.
@@ -16,7 +15,7 @@ public final class PhantomKeyMap {
     public static final int RIGHT = 2;
     public static final int DOWN = 3;
     public static final int OK_FIRE = 4;
-    /** Tombol LOMPAT: keycode sama dengan OK (-5 fire). */
+    /** Tombol LOMPAT: KEY_UP (-1), lompat di Bounce; OK tetap fire. */
     public static final int LOMPAT_FIRE = 5;
     public static final int SOFT_LEFT = 6;
     public static final int SOFT_RIGHT = 7;
@@ -51,9 +50,9 @@ public final class PhantomKeyMap {
         set(LEFT, -3, 21, "");         // KEY_LEFT,  KEYCODE_DPAD_LEFT
         set(RIGHT, -4, 22, "");        // KEY_RIGHT, KEYCODE_DPAD_RIGHT
         set(OK_FIRE, -5, 23, "");      // KEY_FIRE,  KEYCODE_DPAD_CENTER
-        set(LOMPAT_FIRE, -5, 23, "");  // KEY_FIRE juga
-        set(SOFT_LEFT, -6, NO_KEY, "CONTINUE");
-        set(SOFT_RIGHT, -7, NO_KEY, "BACK");
+        set(LOMPAT_FIRE, -1, 19, "");  // KEY_UP, KEYCODE_DPAD_UP
+        set(SOFT_LEFT, -6, NO_KEY, "");
+        set(SOFT_RIGHT, -7, NO_KEY, "");
         for (int d = 0; d <= 9; d++) {
             int action = d == 0 ? NUM_0 : NUM_1 + d - 1;
             set(action, '0' + d, 7 + d, Integer.toString(d)); // KEYCODE_0..9 = 7..16
@@ -95,8 +94,8 @@ public final class PhantomKeyMap {
 
     /**
      * Label softkey yang tampil di aset kosong: perintah game yang
-     * aktif menang; bila game tidak memberi label, bawaan konsol
-     * CONTINUE (kiri) / BACK (kanan).
+     * aktif menang; tanpa perintah label kosong, tidak ada
+     * fallback CONTINUE/BACK yang menipu.
      */
     public static String softLabel(int action, String gameLabel) {
         if (gameLabel != null && !gameLabel.trim().isEmpty()) {

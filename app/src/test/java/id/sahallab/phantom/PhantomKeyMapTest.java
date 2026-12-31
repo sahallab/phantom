@@ -21,7 +21,7 @@ public class PhantomKeyMapTest {
     @Test
     public void okAndLompatAreBothFire() {
         assertEquals(-5, PhantomKeyMap.midpKeyCode(PhantomKeyMap.OK_FIRE));
-        assertEquals(-5, PhantomKeyMap.midpKeyCode(PhantomKeyMap.LOMPAT_FIRE));
+        assertEquals(-1, PhantomKeyMap.midpKeyCode(PhantomKeyMap.LOMPAT_FIRE));
     }
 
     @Test
@@ -31,10 +31,10 @@ public class PhantomKeyMapTest {
     }
 
     @Test
-    public void softLabelsFollowGameWithConsoleDefaults() {
-        assertEquals("CONTINUE",
+    public void softLabelsFollowGameNoFallback() {
+        assertEquals("",
                 PhantomKeyMap.softLabel(PhantomKeyMap.SOFT_LEFT, null));
-        assertEquals("BACK",
+        assertEquals("",
                 PhantomKeyMap.softLabel(PhantomKeyMap.SOFT_RIGHT, ""));
         assertEquals("Play",
                 PhantomKeyMap.softLabel(PhantomKeyMap.SOFT_LEFT, "Play"));
@@ -58,7 +58,7 @@ public class PhantomKeyMapTest {
         Set<Integer> seen = new HashSet<>();
         for (int a = 0; a < PhantomKeyMap.ACTION_COUNT; a++) {
             if (PhantomKeyMap.isShellAction(a)) continue;
-            if (a == PhantomKeyMap.LOMPAT_FIRE) continue; // pasangan OK -5
+            if (a == PhantomKeyMap.LOMPAT_FIRE) continue; // pasangan UP -1
             int key = PhantomKeyMap.midpKeyCode(a);
             assertTrue("duplikat keycode " + key, seen.add(key));
         }

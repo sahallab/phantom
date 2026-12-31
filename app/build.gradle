@@ -13,8 +13,8 @@ android {
         applicationId "id.sahallab.phantom"
         minSdk MIN_SDK
         targetSdk TARGET_SDK
-        versionCode 3
-        versionName "0.3.0"
+        versionCode 4
+        versionName "0.3.1"
         resValue 'string', 'app_name', rootProject.name
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

@@ -25,7 +25,7 @@ jobs:
           ! grep -RniE "phantom_github_token|PREF_TOKEN" app/src/main/java/id
           test -f app/src/main/res/drawable-nodpi/phantom_body_panel.png
           test -f app/src/main/res/drawable-nodpi/phantom_lompat.png
-          grep -q 'versionName "0.3.0"' app/build.gradle
+          grep -q 'versionName "0.3.1"' app/build.gradle
       - name: Decode signing keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -53,4 +53,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" app/build/outputs/apk/open/release/*.apk \
             --title "Phantom $GITHUB_REF_NAME" \
-            --notes "Phantom $GITHUB_REF_NAME - konsol Java hitam ungu-biru dari aset bersih: tombol aset itu sendiri yang ditekan (animasi tekan pada aset), game fit di lubang layar 503px (Bounce 128 penuh), LCD aset + teks dinamis, softkey kosong berlabel dinamis CONTINUE/BACK mengikuti perintah game, D-pad -1..-4, OK/LOMPAT fire -5, softkey -6/-7, MENU emulator (jeda/screenshot/pengaturan/keluar), 123 numpad overlay 0-9 * #. Repo publik, pembaruan dalam aplikasi tanpa token. Fork J2ME-Loader 1.8.2 (Apache 2.0, lihat LICENSE/NOTICE)."
+            --notes "Phantom v0.3.1 perbaikan audit: D-pad layar List fokus dan key langsung ke displayable, softkey command tengah Continue dipetakan ke kiri label jujur tanpa fallback, LOMPAT kirim atas -1 OK tetap fire -5, tap LCD jeda/lanjut tahan menu, log PhantomKey per tombol. Repo publik update tanpa token. Fork J2ME-Loader 1.8.2 Apache 2.0."

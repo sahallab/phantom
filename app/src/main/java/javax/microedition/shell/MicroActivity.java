@@ -35,6 +35,7 @@ import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.text.method.DigitsKeyListener;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.KeyEvent;
 import android.view.Menu;
@@ -688,7 +689,13 @@ public class MicroActivity extends AppCompatActivity {
 			binding.overlayView.setLocation(0, 0);
 			invalidateOptionsMenu();
 			if (next != null) {
-				binding.displayableContainer.addView(next.getDisplayableView());
+				View displayableView = next.getDisplayableView();
+				binding.displayableContainer.addView(displayableView);
+				// Layar List/Form butuh fokus supaya D-pad aset sampai
+				// ke ListView; tanpa ini key jatuh ke container.
+				displayableView.setFocusable(true);
+				displayableView.setFocusableInTouchMode(true);
+				displayableView.post(displayableView::requestFocus);
 			}
 			updatePhantomLcd();
 			updatePhantomSoftLabels();
@@ -756,6 +763,19 @@ public class MicroActivity extends AppCompatActivity {
 			binding.numpadPanel.addView(rowLayout);
 		}
 
+		// LCD interaktif: tap = jeda/lanjut, tahan = menu emulator.
+		binding.phantomLcd.setClickable(true);
+		binding.phantomLcd.setOnClickListener(v -> {
+			userPaused = !userPaused;
+			if (userPaused) MidletThread.pauseApp();
+			else MidletThread.resumeApp();
+			Log.d("PhantomKey", "lcd tap paused=" + userPaused);
+			updatePhantomLcd();
+		});
+		binding.phantomLcd.setOnLongClickListener(v -> {
+			showPhantomMenu();
+			return true;
+		});
 		Canvas.softLabelsChanged = this::updatePhantomSoftLabels;
 		ScreenSoftBar.softLabelsChanged = this::updatePhantomSoftLabels;
 		updatePhantomLcd();
@@ -764,6 +784,7 @@ public class MicroActivity extends AppCompatActivity {
 
 	private void phantomPress(int action) {
 		if (action < 0) return;
+		Log.d("PhantomKey", "press action=" + action + " midp=" + PhantomKeyMap.midpKeyCode(action) + " android=" + PhantomKeyMap.androidKeyCode(action) + " current=" + (current == null ? "null" : current.getClass().getSimpleName()));
 		if (action == PhantomKeyMap.MENU_EMULATOR) {
 			showPhantomMenu();
 			return;
@@ -786,8 +807,12 @@ public class MicroActivity extends AppCompatActivity {
 		} else {
 			int androidKey = PhantomKeyMap.androidKeyCode(action);
 			if (androidKey != PhantomKeyMap.NO_KEY) {
-				binding.displayableContainer.dispatchKeyEvent(new KeyEvent(
+				View target = current != null ? current.getDisplayableView() : null;
+				if (target == null) target = binding.displayableContainer;
+				target.requestFocus();
+				boolean handled = target.dispatchKeyEvent(new KeyEvent(
 						KeyEvent.ACTION_DOWN, androidKey));
+				Log.d("PhantomKey", "nonCanvas down handled=" + handled);
 			}
 		}
 	}
@@ -799,8 +824,11 @@ public class MicroActivity extends AppCompatActivity {
 		} else if (!PhantomKeyMap.isSoftKey(action)) {
 			int androidKey = PhantomKeyMap.androidKeyCode(action);
 			if (androidKey != PhantomKeyMap.NO_KEY) {
-				binding.displayableContainer.dispatchKeyEvent(new KeyEvent(
+				View target = current != null ? current.getDisplayableView() : null;
+				if (target == null) target = binding.displayableContainer;
+				boolean handled = target.dispatchKeyEvent(new KeyEvent(
 						KeyEvent.ACTION_UP, androidKey));
+				Log.d("PhantomKey", "release action=" + action + " handled=" + handled);
 			}
 		}
 	}
@@ -817,8 +845,8 @@ public class MicroActivity extends AppCompatActivity {
 			left = bar.getLeftLabel();
 			right = bar.getRightLabel();
 		}
-		// Label mengikuti perintah game; tanpa label game tampil
-		// bawaan konsol CONTINUE / BACK di aset softkey kosong.
+		// Label mengikuti perintah yang benar-benar dijalankan;
+		// tanpa perintah label kosong, bukan fallback menipu.
 		binding.btnSoftLeft.setLabel(
 				PhantomKeyMap.softLabel(PhantomKeyMap.SOFT_LEFT, left));
 		binding.btnSoftRight.setLabel(

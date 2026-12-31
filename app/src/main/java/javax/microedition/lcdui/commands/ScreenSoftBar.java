@@ -109,7 +109,15 @@ public class ScreenSoftBar extends AbstractSoftKeysBar {
 		if (right != null) {
 			setCommand(binding.rightButton, right);
 			if (middle != null) {
-				setCommand(binding.middleButton, middle);
+				// Phantom: command tengah (mis. Continue) dipetakan ke
+				// softkey kiri aset bila slot kiri kosong, supaya label
+				// yang tampil adalah command yang benar-benar jalan.
+				if (binding.leftButton.getTag() == null
+						&& binding.leftButton.getVisibility() != View.VISIBLE) {
+					setCommand(binding.leftButton, middle);
+				} else {
+					setCommand(binding.middleButton, middle);
+				}
 			}
 		} else {
 			if (middle != null) {
