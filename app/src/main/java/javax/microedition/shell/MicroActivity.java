@@ -728,6 +728,14 @@ public class MicroActivity extends AppCompatActivity {
 				+ binding.gameFrame.getPaddingRight();
 		android.view.ViewGroup.LayoutParams lp = binding.gameFrame.getLayoutParams();
 		lp.width = gameW + pad;
+		// Tinggi frame = aspek game persis, tidak ada area hitam sisa.
+		int vw = Displayable.getVirtualWidth();
+		int vh = Displayable.getVirtualHeight();
+		if (vw > 0 && vh > 0 && lp instanceof LinearLayout.LayoutParams) {
+			LinearLayout.LayoutParams llp = (LinearLayout.LayoutParams) lp;
+			llp.height = gameW * vh / vw + pad;
+			llp.weight = 0;
+		}
 		binding.gameFrame.setLayoutParams(lp);
 
 		PhantomButton.Listener listener = new PhantomButton.Listener() {
@@ -741,25 +749,19 @@ public class MicroActivity extends AppCompatActivity {
 				phantomRelease(action);
 			}
 		};
-		binding.btnUp.setup(PhantomKeyMap.UP, PhantomButton.SHAPE_RECT,
-				PhantomKeyMap.label(PhantomKeyMap.UP), "2", false, listener);
-		binding.btnLeft.setup(PhantomKeyMap.LEFT, PhantomButton.SHAPE_RECT,
-				PhantomKeyMap.label(PhantomKeyMap.LEFT), "4", false, listener);
-		binding.btnRight.setup(PhantomKeyMap.RIGHT, PhantomButton.SHAPE_RECT,
-				PhantomKeyMap.label(PhantomKeyMap.RIGHT), "6", false, listener);
-		binding.btnDown.setup(PhantomKeyMap.DOWN, PhantomButton.SHAPE_RECT,
-				PhantomKeyMap.label(PhantomKeyMap.DOWN), "8", false, listener);
+		binding.btnUp.setup(PhantomKeyMap.UP, PhantomButton.SHAPE_TAP, "", "", false, listener);
+		binding.btnLeft.setup(PhantomKeyMap.LEFT, PhantomButton.SHAPE_TAP, "", "", false, listener);
+		binding.btnRight.setup(PhantomKeyMap.RIGHT, PhantomButton.SHAPE_TAP, "", "", false, listener);
+		binding.btnDown.setup(PhantomKeyMap.DOWN, PhantomButton.SHAPE_TAP, "", "", false, listener);
 		// Hub tengah D-pad bukan tombol (tidak mengirim key apa pun).
-		binding.btnHub.setup(-1, PhantomButton.SHAPE_CIRCLE, "", "", false, null);
+		binding.btnHub.setup(-1, PhantomButton.SHAPE_TAP, "", "", false, null);
 		binding.btnHub.setClickable(false);
-		binding.btnOk.setup(PhantomKeyMap.OK_FIRE, PhantomButton.SHAPE_CIRCLE,
-				"OK", "5", true, listener);
+		binding.btnOk.setup(PhantomKeyMap.OK_FIRE, PhantomButton.SHAPE_TAP, "", "", true, listener);
 		binding.btnSoftLeft.setup(PhantomKeyMap.SOFT_LEFT,
 				PhantomButton.SHAPE_PILL, "", "", false, listener);
 		binding.btnSoftRight.setup(PhantomKeyMap.SOFT_RIGHT,
 				PhantomButton.SHAPE_PILL, "", "", false, listener);
-		binding.btnMenu.setup(PhantomKeyMap.MENU_EMULATOR,
-				PhantomButton.SHAPE_PILL, "MENU", "", true, listener);
+		binding.btnMenu.setup(PhantomKeyMap.MENU_EMULATOR, PhantomButton.SHAPE_TAP, "", "", true, listener);
 		binding.btnNumpadToggle.setup(PhantomKeyMap.NUMPAD_TOGGLE,
 				PhantomButton.SHAPE_PILL, "123", "", false, listener);
 
@@ -787,13 +789,64 @@ public class MicroActivity extends AppCompatActivity {
 			binding.numpadPanel.addView(rowLayout);
 		}
 
+		// Y/X/B/A = diagonal 1/3/7/9, START = jeda, SELECT = screenshot.
+		binding.btnY.setup(PhantomKeyMap.NUM_1, PhantomButton.SHAPE_TAP, "", "", false, listener);
+		binding.btnX.setup(PhantomKeyMap.NUM_3, PhantomButton.SHAPE_TAP, "", "", false, listener);
+		binding.btnB.setup(PhantomKeyMap.NUM_7, PhantomButton.SHAPE_TAP, "", "", false, listener);
+		binding.btnA.setup(PhantomKeyMap.NUM_9, PhantomButton.SHAPE_TAP, "", "", false, listener);
+		binding.btnStart.setup(PhantomKeyMap.PAUSE, PhantomButton.SHAPE_TAP, "", "", false, listener);
+		binding.btnSelect.setup(PhantomKeyMap.SCREENSHOT, PhantomButton.SHAPE_TAP, "", "", false, listener);
+		positionPhantomTapAreas();
+
 		Canvas.softLabelsChanged = this::updatePhantomSoftLabels;
 		ScreenSoftBar.softLabelsChanged = this::updatePhantomSoftLabels;
 		updatePhantomLcd();
 	}
 
+	/** Area tap tepat di atas tombol gambar referensi (fraksi layar). */
+	private void positionPhantomTapAreas() {
+		int w = getResources().getDisplayMetrics().widthPixels;
+		int h = getResources().getDisplayMetrics().heightPixels;
+		place(binding.btnMenu, w, h, 0.287f, 0.556f, 0.380f, 0.591f);
+		place(binding.btnNumpadToggle, w, h, 0.395f, 0.556f, 0.490f, 0.591f);
+		place(binding.btnSoftRight, w, h, 0.502f, 0.556f, 0.596f, 0.591f);
+		place(binding.btnSoftLeft, w, h, 0.608f, 0.556f, 0.715f, 0.591f);
+		place(binding.btnUp, w, h, 0.202f, 0.638f, 0.304f, 0.696f);
+		place(binding.btnLeft, w, h, 0.103f, 0.693f, 0.204f, 0.751f);
+		place(binding.btnRight, w, h, 0.303f, 0.693f, 0.405f, 0.751f);
+		place(binding.btnDown, w, h, 0.202f, 0.748f, 0.304f, 0.808f);
+		place(binding.btnHub, w, h, 0.204f, 0.693f, 0.303f, 0.751f);
+		place(binding.btnOk, w, h, 0.466f, 0.697f, 0.641f, 0.795f);
+		place(binding.btnY, w, h, 0.640f, 0.648f, 0.754f, 0.712f);
+		place(binding.btnX, w, h, 0.790f, 0.640f, 0.901f, 0.702f);
+		place(binding.btnA, w, h, 0.789f, 0.710f, 0.905f, 0.775f);
+		place(binding.btnB, w, h, 0.662f, 0.754f, 0.776f, 0.818f);
+		place(binding.btnStart, w, h, 0.294f, 0.855f, 0.480f, 0.900f);
+		place(binding.btnSelect, w, h, 0.519f, 0.855f, 0.705f, 0.900f);
+	}
+
+	private void place(View v, int w, int h, float x0, float y0, float x1, float y1) {
+		android.widget.FrameLayout.LayoutParams lp =
+				new android.widget.FrameLayout.LayoutParams(
+						Math.round((x1 - x0) * w), Math.round((y1 - y0) * h));
+		lp.leftMargin = Math.round(x0 * w);
+		lp.topMargin = Math.round(y0 * h);
+		v.setLayoutParams(lp);
+	}
+
 	private void phantomPress(int action) {
 		if (action < 0) return;
+		if (action == PhantomKeyMap.PAUSE) {
+			userPaused = !userPaused;
+			if (userPaused) MidletThread.pauseApp();
+			else MidletThread.resumeApp();
+			updatePhantomLcd();
+			return;
+		}
+		if (action == PhantomKeyMap.SCREENSHOT) {
+			if (current instanceof Canvas) takeScreenshot();
+			return;
+		}
 		if (action == PhantomKeyMap.MENU_EMULATOR) {
 			showPhantomMenu();
 			return;
@@ -867,6 +920,21 @@ public class MicroActivity extends AppCompatActivity {
 				+ "x" + Displayable.getVirtualHeight()
 				+ (userPaused ? "  JEDA" : "");
 		binding.phantomLcd.setText(text);
+		// Frame setinggi aspek game (240x320 -> 640x853 di lebar 720).
+		int vw = Displayable.getVirtualWidth();
+		int vh = Displayable.getVirtualHeight();
+		if (vw > 0 && vh > 0) {
+			int screenW = getResources().getDisplayMetrics().widthPixels;
+			int gameW = PhantomKeyMap.gameWidthPx(screenW);
+			int pad = binding.gameFrame.getPaddingLeft()
+					+ binding.gameFrame.getPaddingRight();
+			LinearLayout.LayoutParams lp =
+					(LinearLayout.LayoutParams) binding.gameFrame.getLayoutParams();
+			lp.width = gameW + pad;
+			lp.height = gameW * vh / vw + pad;
+			lp.weight = 0;
+			binding.gameFrame.setLayoutParams(lp);
+		}
 	}
 
 	private void showPhantomMenu() {

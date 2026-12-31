@@ -65,9 +65,12 @@ public class PhantomKeyMapTest {
     }
 
     @Test
-    public void gameWidthIs640On720() {
-        assertEquals(640, PhantomKeyMap.gameWidthPx(720));
-        assertEquals(960, PhantomKeyMap.gameWidthPx(1080));
+    public void gameWidthIs600On720() {
+        assertEquals(600, PhantomKeyMap.gameWidthPx(720));
+        assertEquals(900, PhantomKeyMap.gameWidthPx(1080));
+        // Bounce 240x320 fit-width 640 -> tinggi 853, aspek utuh.
+        assertEquals(800, PhantomKeyMap.gameHeightPx(600, 240, 320));
+        assertEquals(600, PhantomKeyMap.gameHeightPx(600, 128, 128));
     }
 
     @Test

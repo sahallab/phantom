@@ -5,15 +5,15 @@
     <color name="file_picker_accent">#ffb62e</color>
 
     <!--light theme colors-->
-    <color name="primary">#311B92</color>
-    <color name="primary_dark">#1A237E</color>
-    <color name="accent">#2979FF</color>
-    <color name="background">#fafafa</color>
-    <color name="text_primary">#000000</color>
-    <color name="text_secondary">#353535</color>
+    <color name="primary">#120826</color>
+    <color name="primary_dark">#07030F</color>
+    <color name="accent">#7C4DFF</color>
+    <color name="background">#0A0618</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B9A8E8</color>
     <color name="btn_bg_normal">#2e2e2e</color>
     <color name="btn_bg_pressed">#707070</color>
-    <color name="config_card">#ffffff</color>
+    <color name="config_card">#17102E</color>
 
     <color name="nnf_separator_color">@color/nnf_light_separator_color</color>
 </resources>

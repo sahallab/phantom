@@ -45,7 +45,7 @@ public class PhantomLcdView extends View {
         RectF inner = new RectF(rect.left + h * 0.12f, rect.top + h * 0.12f,
                 rect.right - h * 0.12f, rect.bottom - h * 0.12f);
         paint.setShader(new LinearGradient(0, inner.top, 0, inner.bottom,
-                0xFF1B2A6B, 0xFF0A1230, Shader.TileMode.CLAMP));
+                0xFF8B7CFF, 0xFF6A5CFF, Shader.TileMode.CLAMP));
         canvas.drawRoundRect(inner, r * 0.7f, r * 0.7f, paint);
         paint.setShader(null);
         paint.setStyle(Paint.Style.STROKE);
@@ -54,10 +54,10 @@ public class PhantomLcdView extends View {
         canvas.drawRoundRect(inner, r * 0.7f, r * 0.7f, paint);
         paint.setStyle(Paint.Style.FILL);
         // Titik status
-        paint.setColor(0xFF69F0AE);
+        paint.setColor(0xFF1A0B3D);
         canvas.drawCircle(inner.left + h * 0.32f, inner.centerY(), h * 0.09f, paint);
         // Teks
-        paint.setColor(0xFFBBDEFB);
+        paint.setColor(0xFF14082E);
         paint.setFakeBoldText(true);
         paint.setTextAlign(Paint.Align.LEFT);
         float ts = h * 0.38f;

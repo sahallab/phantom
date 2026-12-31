@@ -1,25 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Phantom shell ungu-biru: badan/panel/tombol digambar code,
-     game 640px pada lebar 720px (89%), tanpa lapisan di atas game. -->
+<!-- Phantom 1:1 referensi user: gambar konsol 720x1600 jadi badan,
+     area tap transparan tepat di atas tombol gambar, game 640px
+     mengisi frame di atas area layar gambar. Posisi diatur code
+     sebagai fraksi layar supaya pas di ukuran HP user. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/midletFrame"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#000000"
     android:splitMotionEvents="true"
     tools:context="javax.microedition.shell.MicroActivity">
 
-    <id.sahallab.phantom.PhantomBodyView
+    <ImageView
+        android:id="@+id/phantom_body"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/phantom_body" />
 
     <LinearLayout
         android:id="@+id/virtual_display"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingTop="10dp"
-        android:paddingBottom="34dp"
         android:splitMotionEvents="true">
 
         <androidx.appcompat.widget.Toolbar
@@ -31,17 +35,17 @@
         <id.sahallab.phantom.PhantomLcdView
             android:id="@+id/phantom_lcd"
             android:layout_width="match_parent"
-            android:layout_height="36dp"
-            android:layout_marginHorizontal="28dp" />
+            android:layout_height="24dp"
+            android:layout_marginHorizontal="90dp" />
 
         <id.sahallab.phantom.PhantomFrameView
             android:id="@+id/game_frame"
             android:layout_width="wrap_content"
             android:layout_height="0dp"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="4dp"
             android:layout_weight="1"
-            android:padding="12dp">
+            android:padding="6dp">
 
             <FrameLayout
                 android:id="@+id/displayable_container"
@@ -54,77 +58,35 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
         </id.sahallab.phantom.PhantomFrameView>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginHorizontal="18dp"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal"
-            android:splitMotionEvents="true">
-
-            <id.sahallab.phantom.PhantomButton
-                android:id="@+id/btn_soft_left"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1" />
-
-            <id.sahallab.phantom.PhantomButton
-                android:id="@+id/btn_menu"
-                android:layout_width="92dp"
-                android:layout_height="match_parent"
-                android:layout_marginHorizontal="10dp" />
-
-            <id.sahallab.phantom.PhantomButton
-                android:id="@+id/btn_soft_right"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="196dp"
-            android:layout_marginHorizontal="18dp"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal"
-            android:splitMotionEvents="true">
-
-<LinearLayout android:layout_width="196dp" android:layout_height="match_parent" android:orientation="vertical" android:splitMotionEvents="true"><LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:splitMotionEvents="true"><Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><id.sahallab.phantom.PhantomButton android:id="@+id/btn_up" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:splitMotionEvents="true"><id.sahallab.phantom.PhantomButton android:id="@+id/btn_left" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><id.sahallab.phantom.PhantomButton android:id="@+id/btn_hub" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><id.sahallab.phantom.PhantomButton android:id="@+id/btn_right" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:splitMotionEvents="true"><Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><id.sahallab.phantom.PhantomButton android:id="@+id/btn_down" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /></LinearLayout></LinearLayout>
-
-            <Space
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1" />
-
-            <LinearLayout
-                android:layout_width="150dp"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:splitMotionEvents="true">
-
-                <id.sahallab.phantom.PhantomButton
-                    android:id="@+id/btn_ok"
-                    android:layout_width="118dp"
-                    android:layout_height="118dp" />
-
-                <id.sahallab.phantom.PhantomButton
-                    android:id="@+id/btn_numpad_toggle"
-                    android:layout_width="118dp"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="12dp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/numpad_panel"
-            android:layout_width="match_parent"
-            android:layout_height="208dp"
-            android:layout_marginHorizontal="18dp"
-            android:layout_marginTop="8dp"
-            android:orientation="vertical"
-            android:splitMotionEvents="true"
-            android:visibility="gone" />
     </LinearLayout>
+
+    <!-- Area tap di atas tombol gambar, posisi fraksi di code -->
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_soft_left" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_menu" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_soft_right" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_numpad_toggle" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_up" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_left" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_right" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_down" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_hub" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_ok" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_y" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_x" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_a" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_b" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_start" android:layout_width="10dp" android:layout_height="10dp" />
+    <id.sahallab.phantom.PhantomButton android:id="@+id/btn_select" android:layout_width="10dp" android:layout_height="10dp" />
+
+    <LinearLayout
+        android:id="@+id/numpad_panel"
+        android:layout_width="match_parent"
+        android:layout_height="208dp"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="18dp"
+        android:layout_marginBottom="90dp"
+        android:background="#E6070312"
+        android:orientation="vertical"
+        android:splitMotionEvents="true"
+        android:visibility="gone" />
 </FrameLayout>

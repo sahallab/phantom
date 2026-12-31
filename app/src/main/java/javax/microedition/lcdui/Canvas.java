@@ -565,7 +565,9 @@ public abstract class Canvas extends Displayable {
 			innerView.setOnTouchListener(callback);
 			innerView.setOnKeyListener(callback);
 			innerView.setFocusableInTouchMode(true);
-			layout.addView(innerView);
+			layout.addView(innerView, new LinearLayout.LayoutParams(
+					LinearLayout.LayoutParams.MATCH_PARENT,
+					LinearLayout.LayoutParams.MATCH_PARENT));
 			innerView.requestFocus();
 		}
 		return layout;
@@ -1201,6 +1203,10 @@ public abstract class Canvas extends Displayable {
 			}
 			displayWidth = newWidth;
 			displayHeight = newHeight;
+			// Phantom: ukuran surface berubah = hitung ulang scaling
+			// dan lukis ulang, jangan pakai frame basi ukuran lama.
+			updateSize();
+			repaintInternal();
 			if (checkSizeChanged() || !sizeChangedCalled) {
 				Display.postEvent(CanvasEvent.getInstance(Canvas.this,
 						CanvasEvent.SIZE_CHANGED,

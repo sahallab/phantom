@@ -261,7 +261,9 @@ public class MicroLoader {
 			int screenHeight = params.screenHeight;
 			Displayable.setVirtualSize(screenWidth, screenHeight);
 			Canvas.setBackgroundColor(params.screenBackgroundColor);
-			Canvas.setScale(params.screenGravity, params.screenScaleType, params.screenScaleRatio);
+			// Phantom: selalu fit-width tengah 100%, profil lama yang
+			// tersimpan tanpa scaling tidak boleh mengecilkan game.
+			Canvas.setScale(2, 1, 100);
 			Canvas.setFilterBitmap(params.screenFilter);
 			EventQueue.setImmediate(params.immediateMode);
 			Canvas.setGraphicsMode(params.graphicsMode, params.parallelRedrawScreen);

@@ -3,6 +3,8 @@ package id.sahallab.phantom;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
@@ -27,6 +29,8 @@ public class PhantomButton extends View {
     public static final int SHAPE_PILL = 0;
     public static final int SHAPE_CIRCLE = 1;
     public static final int SHAPE_RECT = 2;
+    /** Area tap transparan di atas tombol gambar referensi. */
+    public static final int SHAPE_TAP = 3;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rect = new RectF();
@@ -37,6 +41,7 @@ public class PhantomButton extends View {
     private boolean pressed;
     private boolean accent;
     private Listener listener;
+    private static Bitmap bmpRound, bmpPill, bmpDpad;
 
     public PhantomButton(Context context) {
         super(context);
@@ -109,39 +114,41 @@ public class PhantomButton extends View {
                 : shape == SHAPE_PILL ? rect.height() / 2f
                 : Math.min(w, h) * 0.22f;
 
-        // Bayangan bawah
-        paint.setShader(null);
-        paint.setColor(0x55000000);
-        canvas.drawRoundRect(rect.left, rect.top + h * 0.05f, rect.right,
-                rect.bottom + h * 0.05f, radius, radius, paint);
-
-        // Badan glossy ungu-biru
-        int top = accent ? 0xFF7C4DFF : 0xFF5E35B1;
-        int mid = accent ? 0xFF536DFE : 0xFF3949AB;
-        int bottom = accent ? 0xFF2979FF : 0xFF1A237E;
-        if (pressed) {
-            top = darken(top); mid = darken(mid); bottom = darken(bottom);
+        // Badan tombol realistis dari aset gambar (tanpa label di gambar).
+        if (shape == SHAPE_TAP) {
+            // Tombol gambar yang terlihat; tekan = highlight + ring ungu.
+            if (pressed) {
+                paint.setShader(null);
+                paint.setColor(0x44FFFFFF);
+                canvas.drawRoundRect(rect, radius, radius, paint);
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(Math.max(2f, h * 0.03f));
+                paint.setColor(0xFF8B7CFF);
+                canvas.drawRoundRect(rect, radius, radius, paint);
+                paint.setStyle(Paint.Style.FILL);
+            }
+            return;
         }
-        paint.setShader(new LinearGradient(0, rect.top, 0, rect.bottom,
-                new int[]{top, mid, bottom}, new float[]{0f, 0.55f, 1f},
-                Shader.TileMode.CLAMP));
-        canvas.drawRoundRect(rect, radius, radius, paint);
+        Bitmap bmp = shape == SHAPE_CIRCLE ? bmpRound
+                : shape == SHAPE_PILL ? bmpPill : bmpDpad;
+        if (bmp == null) {
+            int res = shape == SHAPE_CIRCLE ? R.drawable.phantom_button_round
+                    : shape == SHAPE_PILL ? R.drawable.phantom_button_pill
+                    : R.drawable.phantom_button_dpad;
+            bmp = BitmapFactory.decodeResource(getResources(), res);
+            if (shape == SHAPE_CIRCLE) bmpRound = bmp;
+            else if (shape == SHAPE_PILL) bmpPill = bmp;
+            else bmpDpad = bmp;
+        }
         paint.setShader(null);
-
-        // Rim terang
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(Math.max(1.5f, h * 0.02f));
-        paint.setColor(0x66FFFFFF);
-        canvas.drawRoundRect(rect, radius, radius, paint);
-        paint.setStyle(Paint.Style.FILL);
-
-        // Highlight glossy atas (hanya di tombol, bukan di atas game)
-        paint.setColor(0x38FFFFFF);
-        RectF hi = new RectF(rect.left + rect.width() * 0.08f,
-                rect.top + rect.height() * 0.06f,
-                rect.right - rect.width() * 0.08f,
-                rect.top + rect.height() * 0.42f);
-        canvas.drawRoundRect(hi, radius * 0.8f, radius * 0.8f, paint);
+        paint.setColor(Color.WHITE);
+        if (bmp != null) {
+            canvas.drawBitmap(bmp, null, rect, paint);
+        }
+        if (pressed) {
+            paint.setColor(0x55000000);
+            canvas.drawRoundRect(rect, radius, radius, paint);
+        }
 
         // Label
         if (!label.isEmpty()) {

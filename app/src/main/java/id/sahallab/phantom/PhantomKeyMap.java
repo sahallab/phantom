@@ -31,7 +31,11 @@ public final class PhantomKeyMap {
     public static final int POUND = 18;
     public static final int MENU_EMULATOR = 19;
     public static final int NUMPAD_TOGGLE = 20;
-    public static final int ACTION_COUNT = 21;
+    // Tombol gambar referensi: START = jeda/lanjut, SELECT bawah =
+    // tangkapan layar. Y/X/A/B mengirim diagonal 1/3/7/9.
+    public static final int PAUSE = 21;
+    public static final int SCREENSHOT = 22;
+    public static final int ACTION_COUNT = 23;
 
     /** Aksi shell tidak mengirim keycode ke game. */
     public static final int NO_KEY = Integer.MIN_VALUE;
@@ -61,6 +65,8 @@ public final class PhantomKeyMap {
         set(POUND, '#', 18, "#");     // KEYCODE_POUND
         set(MENU_EMULATOR, NO_KEY, NO_KEY, "MENU");
         set(NUMPAD_TOGGLE, NO_KEY, NO_KEY, "123");
+        set(PAUSE, NO_KEY, NO_KEY, "START");
+        set(SCREENSHOT, NO_KEY, NO_KEY, "SELECT");
     }
 
     private static void set(int action, int midpKey, int androidKey, String label) {
@@ -85,15 +91,21 @@ public final class PhantomKeyMap {
     }
 
     public static boolean isShellAction(int action) {
-        return action == MENU_EMULATOR || action == NUMPAD_TOGGLE;
+        return action == MENU_EMULATOR || action == NUMPAD_TOGGLE
+                || action == PAUSE || action == SCREENSHOT;
     }
 
     public static boolean isSoftKey(int action) {
         return action == SOFT_LEFT || action == SOFT_RIGHT;
     }
 
-    /** Lebar game 640px pada layar 720px = 89%. */
+    /** Lebar game 600px pada layar 720px = 83%. */
     public static int gameWidthPx(int screenWidthPx) {
-        return Math.round(screenWidthPx * 640f / 720f);
+        return Math.round(screenWidthPx * 600f / 720f);
+    }
+
+    /** Tinggi game fit-width: 240x320 di lebar 600 = 800px. */
+    public static int gameHeightPx(int gameWidthPx, int virtualW, int virtualH) {
+        return gameWidthPx * virtualH / virtualW;
     }
 }
