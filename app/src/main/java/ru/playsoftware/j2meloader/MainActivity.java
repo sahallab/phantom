@@ -17,6 +17,8 @@
 
 package ru.playsoftware.j2meloader;
 
+import id.sahallab.phantom.R;
+
 import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;

@@ -250,6 +250,25 @@ public abstract class Canvas extends Displayable {
 		}
 	}
 
+	/** Callback label softkey untuk shell Phantom (event-driven). */
+	public static Runnable softLabelsChanged;
+
+	public String getSoftLeftLabel() {
+		return softBar.leftLabel;
+	}
+
+	public String getSoftRightLabel() {
+		return softBar.rightLabel;
+	}
+
+	public int getOnWidth() {
+		return onWidth;
+	}
+
+	public int getOnHeight() {
+		return onHeight;
+	}
+
 	public void postKeyPressed(int keyCode) {
 		if (keyCode == KEY_SOFT_LEFT && softBar.fireLeftSoft()) {
 			skipLeftSoft = true;
@@ -1307,6 +1326,9 @@ public abstract class Canvas extends Displayable {
 				}
 			}
 			overlayView.postInvalidate();
+			if (softLabelsChanged != null) {
+				softLabelsChanged.run();
+			}
 		}
 
 		private boolean fireLeftSoft() {
@@ -1354,6 +1376,11 @@ public abstract class Canvas extends Displayable {
 
 		@Override
 		public void paint(CanvasWrapper g) {
+			// Phantom: label softkey tampil di tombol shell di bawah
+			// layar, tidak dilukis di atas piksel game.
+			if (true) {
+				return;
+			}
 			if (bounds.isEmpty() || commands.size() == 0) {
 				return;
 			}
@@ -1420,7 +1447,8 @@ public abstract class Canvas extends Displayable {
 				}
 			}
 			float top = fullscreen ? bottom : bottom - canvasWrapper.getTextHeight();
-			bounds.set(left, top, right, bottom);
+			// Phantom: bounds kosong, shell yang menampilkan softkey.
+			bounds.set(left, bottom, right, bottom);
 			canvasWrapper.setTextScale(1.0f);
 		}
 	}

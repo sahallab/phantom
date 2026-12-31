@@ -237,11 +237,9 @@ public class MicroLoader {
 	void applyConfiguration() {
 		try {
 			// Apply configuration to the launching MIDlet
-			if (params.showKeyboard) {
-				ContextHolder.setVk(new VirtualKeyboard(params));
-			} else {
-				ContextHolder.setVk(null);
-			}
+			// Phantom: shell code-drawn menggantikan VirtualKeyboard upstream,
+			// jadi tidak ada overlay keyboard di atas game.
+			ContextHolder.setVk(null);
 			setProperties();
 
 			final String[] propLines = params.systemProperties.split("\n");

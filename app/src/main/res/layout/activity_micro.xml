@@ -1,39 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Phantom shell ungu-biru: badan/panel/tombol digambar code,
+     game 640px pada lebar 720px (89%), tanpa lapisan di atas game. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/midletFrame"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:splitMotionEvents="true"
     tools:context="javax.microedition.shell.MicroActivity">
+
+    <id.sahallab.phantom.PhantomBodyView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
     <LinearLayout
         android:id="@+id/virtual_display"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingTop="10dp"
+        android:paddingBottom="34dp"
+        android:splitMotionEvents="true">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
-            android:descendantFocusability="blocksDescendants"
-            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-            app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
-            tools:title="MIDlet Title" />
-
-        <FrameLayout
-            android:id="@+id/displayable_container"
-            android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:visibility="gone" />
+
+        <id.sahallab.phantom.PhantomLcdView
+            android:id="@+id/phantom_lcd"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_marginHorizontal="28dp" />
+
+        <id.sahallab.phantom.PhantomFrameView
+            android:id="@+id/game_frame"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:padding="12dp">
+
+            <FrameLayout
+                android:id="@+id/displayable_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#000000" />
+
+            <javax.microedition.lcdui.overlay.OverlayView
+                android:id="@+id/overlay_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </id.sahallab.phantom.PhantomFrameView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginHorizontal="18dp"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:splitMotionEvents="true">
+
+            <id.sahallab.phantom.PhantomButton
+                android:id="@+id/btn_soft_left"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <id.sahallab.phantom.PhantomButton
+                android:id="@+id/btn_menu"
+                android:layout_width="92dp"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="10dp" />
+
+            <id.sahallab.phantom.PhantomButton
+                android:id="@+id/btn_soft_right"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="196dp"
+            android:layout_marginHorizontal="18dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            android:splitMotionEvents="true">
+
+<LinearLayout android:layout_width="196dp" android:layout_height="match_parent" android:orientation="vertical" android:splitMotionEvents="true"><LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:splitMotionEvents="true"><Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><id.sahallab.phantom.PhantomButton android:id="@+id/btn_up" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:splitMotionEvents="true"><id.sahallab.phantom.PhantomButton android:id="@+id/btn_left" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><id.sahallab.phantom.PhantomButton android:id="@+id/btn_hub" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><id.sahallab.phantom.PhantomButton android:id="@+id/btn_right" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:splitMotionEvents="true"><Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><id.sahallab.phantom.PhantomButton android:id="@+id/btn_down" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /><Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" /></LinearLayout></LinearLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:layout_width="150dp"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:splitMotionEvents="true">
+
+                <id.sahallab.phantom.PhantomButton
+                    android:id="@+id/btn_ok"
+                    android:layout_width="118dp"
+                    android:layout_height="118dp" />
+
+                <id.sahallab.phantom.PhantomButton
+                    android:id="@+id/btn_numpad_toggle"
+                    android:layout_width="118dp"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="12dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/numpad_panel"
+            android:layout_width="match_parent"
+            android:layout_height="208dp"
+            android:layout_marginHorizontal="18dp"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:splitMotionEvents="true"
+            android:visibility="gone" />
     </LinearLayout>
-
-    <!-- MUST be transparent and math root container -->
-    <javax.microedition.lcdui.overlay.OverlayView
-        android:id="@+id/overlay_view"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
 </FrameLayout>

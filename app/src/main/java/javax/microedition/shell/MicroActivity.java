@@ -74,7 +74,12 @@ import javax.microedition.lcdui.Form;
 import javax.microedition.lcdui.List;
 import javax.microedition.lcdui.ViewHandler;
 import javax.microedition.lcdui.event.SimpleEvent;
+import javax.microedition.lcdui.Screen;
+import javax.microedition.lcdui.commands.ScreenSoftBar;
 import javax.microedition.lcdui.keyboard.VirtualKeyboard;
+
+import id.sahallab.phantom.PhantomButton;
+import id.sahallab.phantom.PhantomKeyMap;
 import javax.microedition.location.LocationProviderImpl;
 import javax.microedition.util.ContextHolder;
 
@@ -105,6 +110,10 @@ public class MicroActivity extends AppCompatActivity {
 
 	public ActivityMicroBinding binding;
 
+	// Phantom shell
+	private boolean userPaused;
+	private boolean numpadOpen;
+
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		lockNightMode();
@@ -115,6 +124,7 @@ public class MicroActivity extends AppCompatActivity {
 		View view = binding.getRoot();
 		setContentView(view);
 		setSupportActionBar(binding.toolbar);
+		setupPhantomShell();
 
 		SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
 		actionBarEnabled = sp.getBoolean(PREF_TOOLBAR, false);
@@ -205,7 +215,9 @@ public class MicroActivity extends AppCompatActivity {
 	public void onResume() {
 		super.onResume();
 		visible = true;
-		MidletThread.resumeApp();
+		if (!userPaused) {
+			MidletThread.resumeApp();
+		}
 	}
 
 	@Override
@@ -691,8 +703,11 @@ public class MicroActivity extends AppCompatActivity {
 				toolbarHeight = getToolBarHeight();
 				layoutParams.height = toolbarHeight;
 			}
-			binding.overlayView.setLocation(0, toolbarHeight);
+			binding.overlayView.setLocation(0, 0);
+			layoutParams.height = 0;
 			binding.toolbar.setLayoutParams(layoutParams);
+			updatePhantomLcd();
+			updatePhantomSoftLabels();
 			invalidateOptionsMenu();
 			if (next != null) {
 				binding.displayableContainer.addView(next.getDisplayableView());
@@ -700,8 +715,201 @@ public class MicroActivity extends AppCompatActivity {
 		}
 	}
 
+
+	// ---------- Phantom shell ungu-biru ----------
+
+	private void setupPhantomShell() {
+		// Lebar game 640px pada layar 720px (89%) + padding bezel.
+		int screenW = getResources().getDisplayMetrics().widthPixels;
+		int gameW = PhantomKeyMap.gameWidthPx(screenW);
+		int pad = binding.gameFrame.getPaddingLeft()
+				+ binding.gameFrame.getPaddingRight();
+		android.view.ViewGroup.LayoutParams lp = binding.gameFrame.getLayoutParams();
+		lp.width = gameW + pad;
+		binding.gameFrame.setLayoutParams(lp);
+
+		PhantomButton.Listener listener = new PhantomButton.Listener() {
+			@Override
+			public void onPhantomPress(int action) {
+				phantomPress(action);
+			}
+
+			@Override
+			public void onPhantomRelease(int action) {
+				phantomRelease(action);
+			}
+		};
+		binding.btnUp.setup(PhantomKeyMap.UP, PhantomButton.SHAPE_RECT,
+				PhantomKeyMap.label(PhantomKeyMap.UP), "2", false, listener);
+		binding.btnLeft.setup(PhantomKeyMap.LEFT, PhantomButton.SHAPE_RECT,
+				PhantomKeyMap.label(PhantomKeyMap.LEFT), "4", false, listener);
+		binding.btnRight.setup(PhantomKeyMap.RIGHT, PhantomButton.SHAPE_RECT,
+				PhantomKeyMap.label(PhantomKeyMap.RIGHT), "6", false, listener);
+		binding.btnDown.setup(PhantomKeyMap.DOWN, PhantomButton.SHAPE_RECT,
+				PhantomKeyMap.label(PhantomKeyMap.DOWN), "8", false, listener);
+		// Hub tengah D-pad bukan tombol (tidak mengirim key apa pun).
+		binding.btnHub.setup(-1, PhantomButton.SHAPE_CIRCLE, "", "", false, null);
+		binding.btnHub.setClickable(false);
+		binding.btnOk.setup(PhantomKeyMap.OK_FIRE, PhantomButton.SHAPE_CIRCLE,
+				"OK", "5", true, listener);
+		binding.btnSoftLeft.setup(PhantomKeyMap.SOFT_LEFT,
+				PhantomButton.SHAPE_PILL, "", "", false, listener);
+		binding.btnSoftRight.setup(PhantomKeyMap.SOFT_RIGHT,
+				PhantomButton.SHAPE_PILL, "", "", false, listener);
+		binding.btnMenu.setup(PhantomKeyMap.MENU_EMULATOR,
+				PhantomButton.SHAPE_PILL, "MENU", "", true, listener);
+		binding.btnNumpadToggle.setup(PhantomKeyMap.NUMPAD_TOGGLE,
+				PhantomButton.SHAPE_PILL, "123", "", false, listener);
+
+		// Numpad 1-9 * 0 #, dibuat programatis 4 baris.
+		int[] numActions = {
+				PhantomKeyMap.NUM_1, PhantomKeyMap.NUM_2, PhantomKeyMap.NUM_3,
+				PhantomKeyMap.NUM_4, PhantomKeyMap.NUM_5, PhantomKeyMap.NUM_6,
+				PhantomKeyMap.NUM_7, PhantomKeyMap.NUM_8, PhantomKeyMap.NUM_9,
+				PhantomKeyMap.STAR, PhantomKeyMap.NUM_0, PhantomKeyMap.POUND};
+		for (int row = 0; row < 4; row++) {
+			LinearLayout rowLayout = new LinearLayout(this);
+			rowLayout.setOrientation(LinearLayout.HORIZONTAL);
+			rowLayout.setSplitMotionEvents(true);
+			rowLayout.setLayoutParams(new LinearLayout.LayoutParams(
+					android.view.ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+			for (int col = 0; col < 3; col++) {
+				int action = numActions[row * 3 + col];
+				PhantomButton b = new PhantomButton(this);
+				b.setup(action, PhantomButton.SHAPE_RECT,
+						PhantomKeyMap.label(action), "", false, listener);
+				b.setLayoutParams(new LinearLayout.LayoutParams(0,
+						android.view.ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+				rowLayout.addView(b);
+			}
+			binding.numpadPanel.addView(rowLayout);
+		}
+
+		Canvas.softLabelsChanged = this::updatePhantomSoftLabels;
+		ScreenSoftBar.softLabelsChanged = this::updatePhantomSoftLabels;
+		updatePhantomLcd();
+	}
+
+	private void phantomPress(int action) {
+		if (action < 0) return;
+		if (action == PhantomKeyMap.MENU_EMULATOR) {
+			showPhantomMenu();
+			return;
+		}
+		if (action == PhantomKeyMap.NUMPAD_TOGGLE) {
+			numpadOpen = !numpadOpen;
+			binding.numpadPanel.setVisibility(
+					numpadOpen ? View.VISIBLE : View.GONE);
+			binding.btnNumpadToggle.setLabel(numpadOpen ? "Tutup" : "123");
+			// Area game berubah tinggi: hitung ulang ukuran Canvas.
+			binding.displayableContainer.post(() -> {
+				if (current instanceof Canvas) {
+					((Canvas) current).updateSize();
+				}
+			});
+			return;
+		}
+		if (current instanceof Canvas) {
+			((Canvas) current).postKeyPressed(PhantomKeyMap.midpKeyCode(action));
+		} else if (PhantomKeyMap.isSoftKey(action)) {
+			if (current != null
+					&& current.getSoftBar() instanceof ScreenSoftBar) {
+				ScreenSoftBar bar = (ScreenSoftBar) current.getSoftBar();
+				if (action == PhantomKeyMap.SOFT_LEFT) bar.fireLeft();
+				else bar.fireRight();
+			}
+		} else {
+			int androidKey = PhantomKeyMap.androidKeyCode(action);
+			if (androidKey != PhantomKeyMap.NO_KEY) {
+				binding.displayableContainer.dispatchKeyEvent(new KeyEvent(
+						KeyEvent.ACTION_DOWN, androidKey));
+			}
+		}
+	}
+
+	private void phantomRelease(int action) {
+		if (action < 0 || PhantomKeyMap.isShellAction(action)) return;
+		if (current instanceof Canvas) {
+			((Canvas) current).postKeyReleased(PhantomKeyMap.midpKeyCode(action));
+		} else if (!PhantomKeyMap.isSoftKey(action)) {
+			int androidKey = PhantomKeyMap.androidKeyCode(action);
+			if (androidKey != PhantomKeyMap.NO_KEY) {
+				binding.displayableContainer.dispatchKeyEvent(new KeyEvent(
+						KeyEvent.ACTION_UP, androidKey));
+			}
+		}
+	}
+
+	private void updatePhantomSoftLabels() {
+		if (binding == null) return;
+		String left = null, right = null;
+		if (current instanceof Canvas) {
+			left = ((Canvas) current).getSoftLeftLabel();
+			right = ((Canvas) current).getSoftRightLabel();
+		} else if (current != null
+				&& current.getSoftBar() instanceof ScreenSoftBar) {
+			ScreenSoftBar bar = (ScreenSoftBar) current.getSoftBar();
+			left = bar.getLeftLabel();
+			right = bar.getRightLabel();
+		}
+		binding.btnSoftLeft.setLabel(left == null ? "" : left);
+		binding.btnSoftRight.setLabel(right == null ? "" : right);
+	}
+
+	private void updatePhantomLcd() {
+		if (binding == null) return;
+		String title = current != null && current.getTitle() != null
+				? current.getTitle() : appName;
+		String text = (title == null ? "PHANTOM" : title)
+				+ "  " + Displayable.getVirtualWidth()
+				+ "x" + Displayable.getVirtualHeight()
+				+ (userPaused ? "  JEDA" : "");
+		binding.phantomLcd.setText(text);
+	}
+
+	private void showPhantomMenu() {
+		String[] items = {
+				userPaused ? "Lanjutkan" : "Jeda",
+				"Tangkapan layar",
+				numpadOpen ? "Tutup numpad" : "Buka numpad",
+				"Pengaturan game",
+				"Keluar"};
+		new AlertDialog.Builder(this)
+				.setTitle("Menu Phantom")
+				.setItems(items, (d, which) -> {
+					switch (which) {
+						case 0:
+							userPaused = !userPaused;
+							if (userPaused) MidletThread.pauseApp();
+							else MidletThread.resumeApp();
+							updatePhantomLcd();
+							break;
+						case 1:
+							if (current instanceof Canvas) takeScreenshot();
+							else Toast.makeText(this,
+									"Tangkapan layar hanya di layar game",
+									Toast.LENGTH_SHORT).show();
+							break;
+						case 2:
+							phantomPress(PhantomKeyMap.NUMPAD_TOGGLE);
+							break;
+						case 3:
+							hideSoftInput();
+							Config.startApp(this, appName, appPath, true);
+							MidletThread.destroyApp();
+							break;
+						case 4:
+							showExitConfirmation();
+							break;
+					}
+				})
+				.show();
+	}
+
 	@Override
 	protected void onDestroy() {
+		Canvas.softLabelsChanged = null;
+		ScreenSoftBar.softLabelsChanged = null;
 		binding = null;
 		super.onDestroy();
 	}

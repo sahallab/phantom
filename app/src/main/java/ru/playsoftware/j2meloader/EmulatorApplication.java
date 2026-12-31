@@ -16,6 +16,9 @@
 
 package ru.playsoftware.j2meloader;
 
+import id.sahallab.phantom.BuildConfig;
+import id.sahallab.phantom.R;
+
 import android.annotation.SuppressLint;
 import android.app.Application;
 import android.content.Context;

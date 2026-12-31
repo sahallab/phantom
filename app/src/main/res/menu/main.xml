@@ -36,6 +36,10 @@
         android:title="@string/save_log"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_check_update"
+        android:title="Periksa pembaruan Phantom"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_exit_app"
         android:title="@string/exit"
         app:showAsAction="never" />

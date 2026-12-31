@@ -78,6 +78,7 @@ import io.reactivex.Observable;
 import io.reactivex.ObservableOnSubscribe;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
+import id.sahallab.phantom.PhantomUpdater;
 import id.sahallab.phantom.R;
 import ru.playsoftware.j2meloader.appsdb.AppRepository;
 import ru.playsoftware.j2meloader.config.Config;
@@ -357,6 +358,8 @@ public class AppsListFragment extends ListFragment {
 				e.printStackTrace();
 				Toast.makeText(activity, R.string.error, Toast.LENGTH_SHORT).show();
 			}
+		} else if (itemId == R.id.action_check_update) {
+			PhantomUpdater.checkForUpdate(activity, true);
 		} else if (itemId == R.id.action_exit_app) {
 			activity.finish();
 		} else if (itemId == R.id.action_sort) {

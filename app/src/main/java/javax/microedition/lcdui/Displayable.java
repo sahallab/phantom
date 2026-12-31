@@ -160,6 +160,10 @@ public abstract class Displayable {
 		return commands.size();
 	}
 
+	public AbstractSoftKeysBar getSoftBar() {
+		return softBar;
+	}
+
 	public Command[] getCommands() {
 		return commands.toArray(new Command[0]);
 	}

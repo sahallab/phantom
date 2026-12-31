@@ -29,7 +29,12 @@ import id.sahallab.phantom.R;
 import id.sahallab.phantom.databinding.SoftButtonBarBinding;
 
 public class ScreenSoftBar extends AbstractSoftKeysBar {
+	/** Callback label softkey untuk shell Phantom (event-driven). */
+	public static Runnable softLabelsChanged;
+
 	private final SoftButtonBarBinding binding;
+	private String leftLabel;
+	private String rightLabel;
 
 	public ScreenSoftBar(Screen target, SoftButtonBarBinding binding) {
 		super(target, true);
@@ -53,6 +58,22 @@ public class ScreenSoftBar extends AbstractSoftKeysBar {
 		} else {
 			target.fireCommandAction((Command) tag);
 		}
+	}
+
+	public String getLeftLabel() {
+		return leftLabel;
+	}
+
+	public String getRightLabel() {
+		return rightLabel;
+	}
+
+	public void fireLeft() {
+		onClick(binding.leftButton);
+	}
+
+	public void fireRight() {
+		onClick(binding.rightButton);
 	}
 
 	@Override
@@ -90,7 +111,15 @@ public class ScreenSoftBar extends AbstractSoftKeysBar {
 				setCommand(binding.rightButton, middle);
 			}
 		}
-		binding.rootLayout.setVisibility(View.VISIBLE);
+		// Phantom: bar bawaan disembunyikan, shell menampilkan softkey.
+		binding.rootLayout.setVisibility(View.GONE);
+		leftLabel = binding.leftButton.getVisibility() == View.VISIBLE
+				? binding.leftButton.getText().toString() : null;
+		rightLabel = binding.rightButton.getVisibility() == View.VISIBLE
+				? binding.rightButton.getText().toString() : null;
+		if (softLabelsChanged != null) {
+			softLabelsChanged.run();
+		}
 	}
 
 	private void setCommand(Button binding, Command c) {
