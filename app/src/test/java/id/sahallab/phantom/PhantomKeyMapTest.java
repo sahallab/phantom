@@ -19,7 +19,7 @@ public class PhantomKeyMapTest {
     }
 
     @Test
-    public void okAndLompatAreBothFire() {
+    public void okIsFireLompatIsUp() {
         assertEquals(-5, PhantomKeyMap.midpKeyCode(PhantomKeyMap.OK_FIRE));
         assertEquals(-1, PhantomKeyMap.midpKeyCode(PhantomKeyMap.LOMPAT_FIRE));
     }
@@ -54,7 +54,7 @@ public class PhantomKeyMapTest {
     }
 
     @Test
-    public void noDuplicateGameKeyCodesExceptOkLompatFire() {
+    public void noDuplicateGameKeyCodesExceptLompatUp() {
         Set<Integer> seen = new HashSet<>();
         for (int a = 0; a < PhantomKeyMap.ACTION_COUNT; a++) {
             if (PhantomKeyMap.isShellAction(a)) continue;

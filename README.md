@@ -9,18 +9,20 @@ gambar utuh. Loader mesin hanya menyediakan frame game + key; panel
 konsol, LCD, softkey, menu, numpad, dan perpustakaan murni Phantom
 dengan bahasa visual yang sama.
 
-- Game fit di lubang layar 503x538 (master 720x1600), di tengah,
-  latar hitam: Bounce 128x128 tampil penuh selebar lubang, game
-  portrait lain fit setinggi lubang. Tanpa glass/glow/scanline di
-  atas piksel game.
-- LCD aset + teks dinamis: nama game, ukuran virtual, status.
-- D-pad: -1 / -2 / -3 / -4 (atas/bawah/kiri/kanan)
-- OK dan LOMPAT: fire -5 (OK konfirmasi, LOMPAT aksi)
-- Softkey kiri/kanan: -6 / -7, aset kosong berlabel dinamis
-  CONTINUE/BACK mengikuti perintah game yang aktif
-- MENU: menu emulator (jeda, tangkapan layar, numpad, pengaturan,
-  keluar)
-- 123: numpad overlay panel gelap ungu, 0-9, *, #
+- Layout layar lebar v0.4.0: lubang layar persegi 640x640 di master
+  720x1600 (89% lebar HP), skala integer nearest: Bounce 128x128
+  tampil 640x640 persis 5x, game lain kelipatan integer terbesar
+  yang muat (240x320 jadi 480x640), sisa lubang latar hitam,
+  bayangan dalam frame di tepi lubang saja.
+- LCD strip 640x56 tenang + teks dinamis nama game, ukuran, status;
+  tap LCD jeda/lanjut, tahan menu emulator.
+- D-pad 4 tombol pisah: -1 / -2 / -3 / -4, titik tengah sejajar
+  LOMPAT (center y=1105 master).
+- LOMPAT: atas -1 (lompat Bounce), OK di atasnya: fire -5.
+- Baris bawah CONTINUE/BACK/MENU/123: softkey -6 / -7 aset kosong
+  berlabel dinamis mengikuti perintah game yang aktif (tanpa
+  perintah label kosong, tidak menipu), MENU menu emulator,
+  123 numpad overlay 0-9, *, #.
 - Multi-touch: tiap aset tombol bisa ditekan bersamaan.
 
 Package: `id.sahallab.phantom`. Tambah game `.jar`/`.jad` dari

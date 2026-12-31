@@ -72,6 +72,7 @@ public class PhantomConsoleLayout extends FrameLayout {
         if (id == R.id.phantom_body_panel) return PhantomLayout.BODY;
         if (id == R.id.displayable_container) return PhantomLayout.SCREEN;
         if (id == R.id.overlay_view) return PhantomLayout.SCREEN;
+        if (id == R.id.phantom_screen_frame) return PhantomLayout.SCREEN;
         if (id == R.id.phantom_lcd) return PhantomLayout.LCD;
         if (id == R.id.btn_soft_left) return PhantomLayout.SOFT_LEFT;
         if (id == R.id.btn_soft_right) return PhantomLayout.SOFT_RIGHT;

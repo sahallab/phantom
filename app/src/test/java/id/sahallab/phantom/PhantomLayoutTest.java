@@ -9,18 +9,44 @@ import org.junit.Test;
 public class PhantomLayoutTest {
     @Test
     public void manifestRectsMatchMaster720x1600() {
-        assertArrayEquals(new int[]{117, 54, 503, 538}, rect(PhantomLayout.SCREEN));
-        assertArrayEquals(new int[]{206, 720, 318, 165}, rect(PhantomLayout.LCD));
-        assertArrayEquals(new int[]{208, 902, 151, 67}, rect(PhantomLayout.SOFT_LEFT));
-        assertArrayEquals(new int[]{383, 902, 137, 67}, rect(PhantomLayout.SOFT_RIGHT));
-        assertArrayEquals(new int[]{123, 1079, 78, 83}, rect(PhantomLayout.DPAD_UP));
-        assertArrayEquals(new int[]{57, 1158, 74, 84}, rect(PhantomLayout.DPAD_LEFT));
-        assertArrayEquals(new int[]{193, 1158, 75, 84}, rect(PhantomLayout.DPAD_RIGHT));
-        assertArrayEquals(new int[]{123, 1239, 78, 82}, rect(PhantomLayout.DPAD_DOWN));
-        assertArrayEquals(new int[]{439, 1202, 142, 165}, rect(PhantomLayout.OK));
-        assertArrayEquals(new int[]{540, 1340, 136, 155}, rect(PhantomLayout.LOMPAT));
-        assertArrayEquals(new int[]{170, 1458, 115, 76}, rect(PhantomLayout.MENU));
-        assertArrayEquals(new int[]{376, 1458, 110, 77}, rect(PhantomLayout.NUMPAD_123));
+        // Layout layar lebar v0.4.0 terkunci manifest-layout-rapi.json.
+        assertArrayEquals(new int[]{40, 170, 640, 640}, rect(PhantomLayout.SCREEN));
+        assertArrayEquals(new int[]{40, 830, 640, 56}, rect(PhantomLayout.LCD));
+        assertArrayEquals(new int[]{36, 1400, 196, 76}, rect(PhantomLayout.SOFT_LEFT));
+        assertArrayEquals(new int[]{252, 1400, 166, 76}, rect(PhantomLayout.SOFT_RIGHT));
+        assertArrayEquals(new int[]{140, 960, 110, 110}, rect(PhantomLayout.DPAD_UP));
+        assertArrayEquals(new int[]{50, 1050, 110, 110}, rect(PhantomLayout.DPAD_LEFT));
+        assertArrayEquals(new int[]{230, 1050, 110, 110}, rect(PhantomLayout.DPAD_RIGHT));
+        assertArrayEquals(new int[]{140, 1140, 110, 110}, rect(PhantomLayout.DPAD_DOWN));
+        assertArrayEquals(new int[]{500, 880, 120, 120}, rect(PhantomLayout.OK));
+        assertArrayEquals(new int[]{470, 1015, 180, 180}, rect(PhantomLayout.LOMPAT));
+        assertArrayEquals(new int[]{438, 1400, 150, 76}, rect(PhantomLayout.MENU));
+        assertArrayEquals(new int[]{608, 1400, 76, 76}, rect(PhantomLayout.NUMPAD_123));
+    }
+
+    @Test
+    public void dpadCenterAlignsWithLompatCenterY1105() {
+        int dpadCenterY = PhantomLayout.y(PhantomLayout.DPAD_LEFT)
+                + PhantomLayout.height(PhantomLayout.DPAD_LEFT) / 2;
+        int lompatCenterY = PhantomLayout.y(PhantomLayout.LOMPAT)
+                + PhantomLayout.height(PhantomLayout.LOMPAT) / 2;
+        assertEquals(1105, dpadCenterY);
+        assertEquals(1105, lompatCenterY);
+        // OK di atas LOMPAT, sejajar sumbu x yang sama.
+        assertTrue(PhantomLayout.y(PhantomLayout.OK)
+                + PhantomLayout.height(PhantomLayout.OK)
+                <= PhantomLayout.y(PhantomLayout.LOMPAT) + 15);
+        assertEquals(560, PhantomLayout.x(PhantomLayout.OK)
+                + PhantomLayout.width(PhantomLayout.OK) / 2);
+        assertEquals(560, PhantomLayout.x(PhantomLayout.LOMPAT)
+                + PhantomLayout.width(PhantomLayout.LOMPAT) / 2);
+        // Baris bawah satu garis: CONTINUE/BACK/MENU/123.
+        for (int r : new int[]{PhantomLayout.SOFT_LEFT,
+                PhantomLayout.SOFT_RIGHT, PhantomLayout.MENU,
+                PhantomLayout.NUMPAD_123}) {
+            assertEquals(1400, PhantomLayout.y(r));
+            assertEquals(76, PhantomLayout.height(r));
+        }
     }
 
     private static int[] rect(int r) {
@@ -31,7 +57,7 @@ public class PhantomLayoutTest {
     @Test
     public void exactMasterScreenIsIdentity() {
         assertEquals(1f, PhantomLayout.scaleFor(720, 1600), 0.0001f);
-        assertArrayEquals(new int[]{117, 54, 620, 592},
+        assertArrayEquals(new int[]{40, 170, 680, 810},
                 PhantomLayout.scaledRect(PhantomLayout.SCREEN, 720, 1600));
         assertArrayEquals(new int[]{0, 0, 720, 1600},
                 PhantomLayout.scaledRect(PhantomLayout.BODY, 720, 1600));
@@ -43,7 +69,7 @@ public class PhantomLayoutTest {
         assertEquals(1f, PhantomLayout.scaleFor(720, 1800), 0.0001f);
         assertEquals(100, PhantomLayout.offsetY(720, 1800));
         assertEquals(0, PhantomLayout.offsetX(720, 1800));
-        assertArrayEquals(new int[]{439, 1302, 581, 1467},
+        assertArrayEquals(new int[]{500, 980, 620, 1100},
                 PhantomLayout.scaledRect(PhantomLayout.OK, 720, 1800));
     }
 
@@ -51,32 +77,41 @@ public class PhantomLayoutTest {
     public void largerScreenScalesProportionally() {
         assertEquals(1.5f, PhantomLayout.scaleFor(1080, 2400), 0.0001f);
         int[] screen = PhantomLayout.scaledRect(PhantomLayout.SCREEN, 1080, 2400);
-        assertEquals(754, screen[2] - screen[0]); // tepi 117*1.5=176, 620*1.5=930
-        assertEquals(807, screen[3] - screen[1]); // 538 * 1.5
+        assertEquals(960, screen[2] - screen[0]); // 640 * 1.5
+        assertEquals(960, screen[3] - screen[1]);
     }
 
     @Test
-    public void bounce128FillsScreenHoleWidth() {
-        // Bounce 128x128 penuh di lubang 503px, tengah, sisa hitam.
-        assertArrayEquals(new int[]{503, 503}, PhantomLayout.gameFitSize(128, 128));
+    public void bounce128IntegerScale5xFillsHole() {
+        // Bounce 128x128 x5 = 640x640 persis lubang layar lebar.
+        assertArrayEquals(new int[]{640, 640}, PhantomLayout.gameFitSize(128, 128));
     }
 
     @Test
-    public void portraitGameFitsHoleHeight() {
-        int[] size = PhantomLayout.gameFitSize(240, 320);
-        assertEquals(538, size[1]);
-        assertTrue(size[0] <= 503);
-        assertEquals(404, size[0]); // 240 * 538/320 = 403.5 -> 404
+    public void portraitGamesIntegerScale() {
+        assertArrayEquals(new int[]{480, 640},
+                PhantomLayout.gameFitSize(240, 320)); // 2x
+        assertArrayEquals(new int[]{528, 624},
+                PhantomLayout.gameFitSize(176, 208)); // 3x
+        assertArrayEquals(new int[]{512, 640},
+                PhantomLayout.gameFitSize(128, 160)); // 4x
+    }
+
+    @Test
+    public void largeGameBelow2xFitsWithoutShrinkingHalf() {
+        int[] size = PhantomLayout.gameFitSize(400, 300);
+        assertEquals(640, size[0]); // fit 1.6x, bukan integer 1x
+        assertEquals(480, size[1]);
     }
 
     @Test
     public void gameNeverExceedsHole() {
         int[][] games = {{128, 128}, {128, 160}, {176, 208}, {240, 320},
-                {320, 240}, {360, 640}};
+                {320, 240}, {360, 640}, {640, 640}, {800, 600}};
         for (int[] g : games) {
             int[] size = PhantomLayout.gameFitSize(g[0], g[1]);
-            assertTrue(size[0] <= 503 && size[1] <= 538);
-            assertTrue(size[0] == 503 || size[1] == 538);
+            assertTrue(size[0] <= 640 && size[1] <= 640);
+            assertTrue(size[0] >= 1 && size[1] >= 1);
         }
     }
 }

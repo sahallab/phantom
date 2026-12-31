@@ -1,7 +1,9 @@
 package id.sahallab.phantom;
 
 /**
- * Koordinat master konsol Phantom 720x1600 (assets-clean/manifest.json).
+ * Koordinat master konsol Phantom 720x1600 layout layar lebar v0.4.0
+ * (layout-lebar/assets-lebar/manifest.json, rect terkunci
+ * manifest-layout-rapi.json).
  * Murni tanpa Android supaya bisa di-unit-test di JVM.
  *
  * Seluruh panel diskala fit-center ke layar perangkat: skala =
@@ -34,20 +36,20 @@ public final class PhantomLayout {
 
     // {x, y, width, height} dalam piksel master 720x1600.
     private static final int[][] RECT = {
-            {0, 0, 720, 1600},       // body_panel, lubang layar+LCD
-            {117, 54, 503, 538},     // screen, lubang game
-            {206, 720, 318, 165},    // lcd
-            {208, 902, 151, 67},     // softkey_left  (-6, label dinamis)
-            {383, 902, 137, 67},     // softkey_right (-7, label dinamis)
-            {123, 1079, 78, 83},     // dpad_up    (-1)
-            {57, 1158, 74, 84},      // dpad_left  (-3)
-            {193, 1158, 75, 84},     // dpad_right (-4)
-            {123, 1239, 78, 82},     // dpad_down  (-2)
-            {439, 1202, 142, 165},   // ok     (-5 fire/confirm)
-            {540, 1340, 136, 155},   // lompat (-5 fire)
-            {170, 1458, 115, 76},    // menu   (emulator_menu)
-            {376, 1458, 110, 77},    // 123    (numpad_toggle)
-            {72, 1012, 576, 424},    // panel numpad overlay
+            {0, 0, 720, 1600},       // body_panel, soket+lubang layar/LCD
+            {40, 170, 640, 640},     // screen, lubang game persegi lebar
+            {40, 830, 640, 56},      // lcd strip
+            {36, 1400, 196, 76},     // softkey_left  (-6, label dinamis)
+            {252, 1400, 166, 76},    // softkey_right (-7, label dinamis)
+            {140, 960, 110, 110},    // dpad_up    (-1)
+            {50, 1050, 110, 110},    // dpad_left  (-3)
+            {230, 1050, 110, 110},   // dpad_right (-4)
+            {140, 1140, 110, 110},   // dpad_down  (-2)
+            {500, 880, 120, 120},    // ok     (-5 fire, di atas LOMPAT)
+            {470, 1015, 180, 180},   // lompat (-1 atas, center y=1105)
+            {438, 1400, 150, 76},    // menu   (emulator_menu)
+            {608, 1400, 76, 76},     // 123    (numpad_toggle)
+            {60, 920, 600, 440},     // panel numpad overlay
     };
 
     private PhantomLayout() {
@@ -101,16 +103,22 @@ public final class PhantomLayout {
     }
 
     /**
-     * Ukuran tampil game {lebar, tinggi} fit di lubang layar
-     * (503x538 master), aspek utuh, tidak pernah melebihi lubang.
-     * Bounce 128x128 -> 503x503 penuh selebar lubang; game portrait
-     * 240x320 -> 403x538 setinggi lubang. Sisa lubang latar hitam,
-     * game di tengah (Canvas gravity center di dalam surface lubang).
+     * Ukuran tampil game {lebar, tinggi} di lubang layar 640x640
+     * master, aspek utuh, tidak pernah melebihi lubang. Skala integer
+     * bila muat minimal 2x: Bounce 128x128 -> 640x640 persis 5x,
+     * 240x320 -> 480x640 (2x), 176x208 -> 528x624 (3x), piksel tajam
+     * nearest tanpa shimmer. Di bawah 2x fit biasa supaya game besar
+     * tidak menyusut separuh. Sisa lubang latar hitam, game di tengah.
+     * Canvas.updateSize menerapkan aturan yang sama pada piksel
+     * perangkat (lubang diskala panel), jadi di HP lebih besar Bounce
+     * tetap kelipatan integer 128.
      */
     public static int[] gameFitSize(int virtualW, int virtualH) {
         int holeW = width(SCREEN);
         int holeH = height(SCREEN);
         if (virtualW <= 0 || virtualH <= 0) return new int[]{holeW, holeH};
+        int k = Math.min(holeW / virtualW, holeH / virtualH);
+        if (k >= 2) return new int[]{virtualW * k, virtualH * k};
         float s = Math.min(holeW / (float) virtualW, holeH / (float) virtualH);
         return new int[]{
                 Math.max(1, Math.round(virtualW * s)),

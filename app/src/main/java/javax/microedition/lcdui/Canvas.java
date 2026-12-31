@@ -451,6 +451,18 @@ public abstract class Canvas extends Displayable {
 		onWidth = onWidth * scaleRatio / 100;
 		onHeight = onHeight * scaleRatio / 100;
 
+		// Phantom: skala integer bila muat minimal 2x, supaya piksel
+		// game tajam nearest tanpa shimmer (Bounce 128 di lubang
+		// master 640 = 5x persis; di HP lebih besar kelipatan 128
+		// terbesar yang muat lubang). Di bawah 2x fit biasa.
+		if (scaleType == 1 && width > 0 && height > 0) {
+			int k = Math.min(onWidth / width, onHeight / height);
+			if (k >= 2) {
+				onWidth = width * k;
+				onHeight = height * k;
+			}
+		}
+
 		switch (Canvas.screenGravity) {
 			case 0: // left
 				onX = 0;

@@ -272,7 +272,9 @@ public class MicroLoader {
 			// Phantom: selalu fit-width tengah 100%, profil lama yang
 			// tersimpan tanpa scaling tidak boleh mengecilkan game.
 			Canvas.setScale(2, 1, 100);
-			Canvas.setFilterBitmap(params.screenFilter);
+			// Phantom: nearest selalu, sejalan skala integer Canvas;
+			// filter profil lama tidak boleh memburamkan piksel.
+			Canvas.setFilterBitmap(false);
 			EventQueue.setImmediate(params.immediateMode);
 			Canvas.setGraphicsMode(params.graphicsMode, params.parallelRedrawScreen);
 			ShaderInfo shader = params.shader;

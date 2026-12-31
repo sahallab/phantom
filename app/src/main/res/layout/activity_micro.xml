@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Phantom v0.3.0: panel konsol dari aset bersih. Body panel di bawah,
-     surface game tepat di lubang layar, LCD aset + teks dinamis, dan
-     tiap tombol adalah asetnya sendiri yang ditekan (PhantomAssetButton),
-     ditempatkan PhantomConsoleLayout dari koordinat master 720x1600.
+<!-- Phantom v0.4.0 layout layar lebar: body panel bersoket di bawah,
+     surface game tepat di lubang layar 640x640, bingkai bayangan dalam
+     di tepi lubang, LCD strip + teks dinamis, dan tiap tombol adalah
+     asetnya sendiri yang ditekan (PhantomAssetButton), ditempatkan
+     PhantomConsoleLayout dari koordinat master 720x1600.
      Loader hanya menyediakan frame game + key; panel ini murni shell. -->
 <id.sahallab.phantom.PhantomConsoleLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -41,6 +42,18 @@
         android:id="@+id/overlay_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content" />
+
+    <!-- Bayangan dalam frame layar: tepi lubang saja, tengah transparan,
+         tidak menerima sentuhan, piksel game tidak ditimpa lapisan. -->
+    <ImageView
+        android:id="@+id/phantom_screen_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="false"
+        android:contentDescription="@null"
+        android:focusable="false"
+        android:scaleType="fitXY"
+        android:src="@drawable/phantom_screen_frame" />
 
     <!-- LCD aset + teks dinamis -->
     <id.sahallab.phantom.PhantomLcdView
@@ -88,7 +101,7 @@
         android:layout_height="wrap_content"
         android:src="@drawable/phantom_dpad_down" />
 
-    <!-- OK + LOMPAT, keduanya fire -5 -->
+    <!-- OK fire -5 di atas LOMPAT atas -1 (lompat Bounce) -->
     <id.sahallab.phantom.PhantomAssetButton
         android:id="@+id/btn_ok"
         android:layout_width="wrap_content"
