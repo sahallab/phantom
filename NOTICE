@@ -1,0 +1,14 @@
+Phantom
+Copyright 2026 Sahal Lab
+
+Phantom is a fork of J2ME-Loader 1.8.2 (commit 7e978c5),
+https://github.com/nikita36078/J2ME-Loader
+
+J2ME-Loader
+Copyright 2017-2024 Nikita Shakarun and contributors.
+Licensed under the Apache License, Version 2.0.
+J2ME-Loader is a fork of J2meLoader by NaikSoftware, with the open-source
+Mascot Capsule implementation from JL-Mod by woesss.
+
+This product includes software developed by the J2ME-Loader project and
+its contributors. The full license text is in the LICENSE file.
